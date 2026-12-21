@@ -1,13 +1,13 @@
 ========================================================================
-  LISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE DE PARTIDAS (v5.0.2)
+  MISTUDY — Unofficial Offline Fork of Listudy (v5.0.2)
 ========================================================================
 
 USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
-1. Coloca "listudy-portable.exe" en cualquier carpeta (o memoria USB).
+1. Coloca "mistudy-portable.exe" en cualquier carpeta (o memoria USB).
    (Si actualizas desde v1/v2/v3/v4, cierra la consola anterior y
-   reemplaza "listudy-portable.exe" conservando tu carpeta "listudy_data":
+   reemplaza el ejecutable conservando tu carpeta "listudy_data":
    todos tus estudios, árbol ECO y progreso SRS son 100% compatibles).
-2. Haz doble clic sobre "listudy-portable.exe".
+2. Haz doble clic sobre "mistudy-portable.exe".
 3. Se abrirá automáticamente tu navegador en:
      http://127.0.0.1:4000/es
 4. Todos tus estudios, archivos PGN, estadísticas y progreso se guardan
@@ -17,7 +17,7 @@ NOVEDADES EN LA VERSION v5.0.2 (COMPATIBILIDAD UNIVERSAL DE PGN):
 - Lector de PGN de dos etapas: importa en menos de 1 segundo cursos de
   cientos de capitulos (probado con 698 capitulos) y valida cada capitulo
   solo cuando lo abres, sin bloqueos ni cierres inesperados.
-- Lee PGN de Chessable, ChessBase, Lichess e Informant: simbolos de
+- Lee PGN exportados desde plataformas y editores estándar: simbolos de
   evaluacion pegados a la jugada (+-, -+, ±, ∓, =, ∞, ⩲, ⩱, □, N...),
   notacion en español (D, T, A, C, R) dentro de variantes, comentarios
   fuera de lugar, parentesis con texto, partidas sin "*" final.
@@ -58,7 +58,7 @@ NOVEDADES EN LA VERSION v5 (SOBRE LA BASE COMPLETA DE v1–v4):
 - Backup y Restauración completa de listudy_data/ en 1 clic:
     • Botones "💾 Exportar backup (.zip)" y "📥 Restaurar backup" (combinar o
       reemplazar) en Inicio y Ajustes sin reiniciar el servidor.
-- Tableros, Piezas (Chess.com + Cristal), Sonidos Individuales y Exportar PGN:
+- Tableros, Piezas (Clásico + Cristal), Sonidos Individuales y Exportar PGN:
     • 6 estilos de tablero (incl. Verde torneo, Madera/Nogal y Cristal/Glass) y
       6 sets de piezas (incl. Cburnett, Merida, Alpha, Neo, Clásico y Cristal).
     • Mezclador de sonidos independiente (activar/desactivar, volumen y prueba)
@@ -94,6 +94,8 @@ ATAJOS DE TECLADO RAPIDOS EN EL ESTUDIO:
     ?         : Ventana de ayuda de atajos
 
 OPCIONES AVANZADAS POR LINEA DE COMANDOS (OPCIONAL):
-  listudy-portable.exe -port 4050 -no-browser -data-dir "D:\MisEstudiosAjedrez"
+  mistudy-portable.exe -port 4050 -no-browser -data-dir "D:\MisEstudiosAjedrez"
 
-Basado en Listudy por Arne Vogel (https://github.com/ArneVogel/listudy) - Licencia AGPL-3.0.
+Fork no oficial y offline de Listudy por Arne Vogel (https://github.com/ArneVogel/listudy) - Licencia AGPL-3.0.
+Stockfish / stockfish.wasm (https://stockfishchess.org/) - Licencia GPL-3.0.
+Datos ECO: lichess-org/chess-openings (https://github.com/lichess-org/chess-openings) - Licencia CC0.
