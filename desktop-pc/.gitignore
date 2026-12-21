@@ -1,4 +1,0 @@
-# Build output directory (Mistudy-PC.exe is packaged in Mistudy-PC-windows-x64.zip)
-dist/
-listudy_data/
-*.tmp
