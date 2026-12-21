@@ -1,0 +1,66 @@
+========================================================================
+  MISTUDY PC v5.0.2 — APLICACION 100% NATIVA DE ESCRITORIO (WINDOWS x64)
+========================================================================
+
+NO USA NAVEGADOR, NO ES UNA WEB, NO ABRE LOCALHOST NI CONSOLA NEGRA.
+Interfaz grafica nativa (OpenGL / Fyne) + Stockfish 11 integrado.
+
+COMO USAR EN WINDOWS (PORTABLE, SIN INSTALACION Y 100% OFFLINE):
+1. Descomprime "Mistudy-PC.exe" en cualquier carpeta (o USB).
+2. Si ya usabas la version web/portable anterior, copia tu carpeta
+   "listudy_data" junto a "Mistudy-PC.exe". Todos tus estudios, PGN,
+   progreso SRS, estadisticas y backups .zip son 100% compatibles.
+3. Haz doble clic en "Mistudy-PC.exe". Se abre directamente la ventana
+   nativa de Mistudy PC (sin navegador y sin consola).
+
+FUNCIONES INCLUIDAS:
+- Sin limite de tamano de PGN ni numero de capitulos (parser v5.0.2).
+- Tablero nativo HD con arrastrar y soltar, click-a-click, coronacion,
+  flechas [%cal] y circulos [%csl] con boton derecho del raton.
+- 11 sets de piezas (cburnett, merida, neo, alpha, classic_cc, glass,
+  chessnut, pirouetti, pixel, shapes, letter) y 8 tableros + color libre.
+- Entrenador SRS completo: cola inteligente (Repasar debiles), repaso
+  mixto global (Pendientes hoy / Aleatorio / Seleccion), Depth Trainer,
+  Solo jugadas clave (K), Alt Move / Transposiciones, Modo Aprender en
+  tramos de 4 jugadas (L), Pausar capitulos, Meta diaria, Modo a Ciegas
+  (B) + Espiar 1.5s (V) + entrada SAN, Temporizador Blitz (T), Modo Zen
+  (Z), Arbol visual (M), Editor de notas/flechas/PGN (N) y Reproducir
+  linea (P).
+- Stockfish 11 nativo integrado (sin ventanas emergentes). En Ajustes
+  puedes indicar opcionalmente otro ejecutable UCI (.exe) externo.
+- Explorador offline de aperturas ECO (A00-E99, 3.865+ variantes).
+- Finales clasicos y partidas libres contra Stockfish con Elo ajustable.
+- Auditor de Repertorio con evaluacion Stockfish local de desviaciones.
+- Estadisticas, racha diaria, Top 10 posiciones mas falladas y logros.
+- Mezclador independiente de 4 sonidos (Movimiento, Captura, Acierto,
+  Error) con botones para probar cada uno.
+- Backup y Restauracion completa .zip compatible con v5 (combinar o
+  reemplazar todo).
+
+ATAJOS DE TECLADO EN ENTRENAMIENTO:
+  Space / H : Mostrar pista
+  P         : Reproducir / detener la linea
+  R         : Reiniciar capitulo
+  E         : Repetir desde el ultimo error
+  A         : Posicion aleatoria de la linea
+  F         : Girar el tablero
+  Q         : Activar / desactivar cola inteligente (debiles / hoy)
+  Z         : Entrar / salir de Modo Zen
+  /         : Buscar capitulo
+  K         : Solo jugadas clave
+  L         : Modo Aprender (bloques de 4 jugadas)
+  M         : Mostrar / ocultar Arbol visual de jugadas
+  S         : Activar / ocultar evaluacion Stockfish en vivo
+  B         : Activar / desactivar modo a ciegas
+  V         : Espiar piezas 1.5 segundos
+  T         : Cambiar temporizador Blitz
+  N         : Abrir / cerrar editor de notas y PGN
+  <- / ->   : Capitulo anterior / siguiente
+  Esc       : Salir de Modo Zen
+  ?         : Ayuda de atajos
+
+OPCION AVANZADA POR LINEA DE COMANDOS:
+  Mistudy-PC.exe -data-dir "D:\MisEstudiosAjedrez"
+
+Basado en Mistudy / Listudy (Licencia AGPL-3.0).
+Datos ECO de lichess-org/chess-openings (CC0).
