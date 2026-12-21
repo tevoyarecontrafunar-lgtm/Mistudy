@@ -1,0 +1,458 @@
+<h1 class="clicking_turns_on_hints"><%= @study.title %></h1>
+<button type="button" id="exit_zen_floating_btn" class="zen_floating_exit_btn" title="Salir de Zen (Z)">✕ Salir de Zen (Z)</button>
+<div id="zen_feedback_strip" class="zen_feedback_strip hidden"></div>
+
+<div class="with_sidebar">
+  <div id="game_container" class="sidebar_main">
+    <%= render ListudyWeb.ComponentView, "chessground.html" %>
+    <div id="board_blitz_bar_wrap" class="board_blitz_bar_wrap hidden">
+      <div class="board_blitz_bar_track"><div id="board_blitz_bar_fill" class="board_blitz_bar_fill" style="width:100%;"></div></div>
+      <span id="board_blitz_bar_label" class="board_blitz_bar_label">10.0s</span>
+    </div>
+    <div id="board_quick_utils_bar" class="board_quick_utils_bar">
+      <button type="button" id="quick_copy_fen_btn" class="quick_util_btn" data-base-label="📋 FEN">📋 FEN</button>
+      <button type="button" id="quick_flip_board_btn" class="quick_util_btn">🔄 Girar <kbd class="mini_kbd">F</kbd></button>
+      <button type="button" id="quick_hint_btn" class="quick_util_btn">💡 Pista <kbd class="mini_kbd">H</kbd></button>
+      <button type="button" id="quick_reset_btn" class="quick_util_btn">⏮ Reiniciar <kbd class="mini_kbd">R</kbd></button>
+      <button type="button" id="quick_chapter_search_btn" class="quick_util_btn">🔍 Capítulos <kbd class="mini_kbd">/</kbd></button>
+      <button type="button" id="quick_zen_btn" class="quick_util_btn">🧘 <kbd class="mini_kbd">Z</kbd></button>
+      <button type="button" id="quick_shortcuts_btn" class="quick_util_btn">⌨️ <kbd class="mini_kbd">?</kbd></button>
+    </div>
+  </div>
+  <div class="sidebar clicking_turns_on_hints">
+    <div class="sidebar_innercontainer">
+      <%= render ListudyWeb.ComponentView, "infoboxes.html" %>
+
+      <div class="sidebar_padded">
+        <div style="margin-bottom: 0.7em">
+          <a class="icon large_clickarea" data-icon="-" id="hints" role="button"><%= dgettext("study", "Show hints for this move!") %></a><br>
+        </div>
+        <div id="study_sidebar_tools_bar" class="study_sidebar_tools_bar">
+          <a id="toggle_live_stockfish" class="sidebar_tool_pill" role="button" title="Stockfish WASM (S)">🧠 Stockfish</a>
+          <a id="toggle_move_tree" class="sidebar_tool_pill" role="button" title="Árbol de jugadas (M)">📜 Árbol de jugadas</a>
+          <a id="toggle_blindfold_btn" class="sidebar_tool_pill" role="button" title="Modo a ciegas (B)">🙈 A ciegas</a>
+          <a id="toggle_blitz_timer_btn" class="sidebar_tool_pill" role="button" title="Temporizador configurable (T)">⏱ Reloj</a>
+          <a id="toggle_notes_editor_btn" class="sidebar_tool_pill" role="button" title="Editor visual de notas y flechas (N)">🎨 Notas y flechas</a>
+          <a id="toggle_tactics_mode_btn" class="sidebar_tool_pill" role="button" title="Modo Táctica desde FEN">🧩 Modo Táctica</a>
+          <a id="shortcuts_help_btn" class="sidebar_tool_pill" role="button" title="Atajos de teclado (?)">⌨️ Atajos</a>
+        </div>
+        <div id="study_timer_bar" class="v4_tool_panel hidden">
+          <div class="blitz_timer_top_row">
+            <span id="blitz_timer_countdown" class="blitz_countdown_badge">10.0s</span>
+            <div class="blitz_presets_wrap">
+              <button type="button" class="blitz_preset_pill" data-sec="5">5s</button>
+              <button type="button" class="blitz_preset_pill active" data-sec="10">10s</button>
+              <button type="button" class="blitz_preset_pill" data-sec="15">15s</button>
+              <button type="button" class="blitz_preset_pill" data-sec="30">30s</button>
+              <input type="number" id="blitz_timer_custom_sec" min="1" max="600" value="10" class="blitz_sec_input">
+              <span style="font-size:1.1rem; opacity:0.8;">s/jug</span>
+            </div>
+            <button type="button" id="blitz_timer_pause_btn" class="blitz_pause_btn">⏸</button>
+          </div>
+          <div class="blitz_bar_track"><div id="blitz_timer_fill" class="blitz_bar_fill" style="width:100%;"></div></div>
+        </div>
+        <div id="study_blindfold_bar" class="v4_tool_panel hidden">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:6px;">
+            <select id="blindfold_submode" class="v4_compact_select">
+              <option value="last">Última jugada visible</option>
+              <option value="empty">Tablero vacío total</option>
+            </select>
+            <button type="button" id="blindfold_peek_btn" class="sidebar_tool_pill" style="margin-bottom:0;">👁 Espiar 1.5 s</button>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="blindfold_san_input" placeholder="Jugada SAN (ej. Cf3, Nf3, O-O)..." autocomplete="off" class="v4_compact_input">
+            <button type="button" id="blindfold_san_submit" class="primary v4_compact_btn">Jugar</button>
+          </div>
+        </div>
+        <div id="study_tactics_bar" class="v4_tool_panel hidden">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <button type="button" id="tactics_hint_btn" class="sidebar_tool_pill">💡 Pista pieza</button>
+            <button type="button" id="tactics_solution_btn" class="sidebar_tool_pill">👁 Solución</button>
+            <button type="button" id="tactics_first_move_btn" class="sidebar_tool_pill">1ª jug: Tú</button>
+            <button type="button" id="tactics_next_btn" class="sidebar_tool_pill">⏭ Siguiente ejercicio</button>
+          </div>
+        </div>
+        <div id="study_sparring_box" class="v4_tool_panel sparring_active_panel hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+            <b>⚔️ Jugando medio juego contra Stockfish</b>
+            <select id="sparring_elo_select" class="v4_compact_select">
+              <option value="1100">~1100 Elo</option>
+              <option value="1400">~1400 Elo</option>
+              <option value="1700" selected>~1700 Elo</option>
+              <option value="2000">~2000 Elo</option>
+              <option value="2300">~2300 Elo</option>
+              <option value="2700">2700+ Máx</option>
+            </select>
+          </div>
+          <div id="sparring_status_text" style="font-size:1.2rem; opacity:0.9; margin-bottom:6px;">—</div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <button type="button" id="sparring_undo_btn" class="sidebar_tool_pill">↩ Deshacer</button>
+            <button type="button" id="sparring_reset_btn" class="sidebar_tool_pill">🔄 Posición base</button>
+            <button type="button" id="sparring_exit_btn" class="sidebar_tool_pill active">⏹ Volver al estudio</button>
+          </div>
+        </div>
+        <div id="study_notes_editor_box" class="v4_tool_panel hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <b>🎨 Editor visual de notas y flechas</b>
+            <span id="notes_move_label" style="font-family:monospace; font-size:1.15rem;">[Inicio]</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:6px;">
+            <button type="button" class="notes_brush_pill active" data-brush-color="green">🟢</button>
+            <button type="button" class="notes_brush_pill" data-brush-color="red">🔴</button>
+            <button type="button" class="notes_brush_pill" data-brush-color="blue">🔵</button>
+            <button type="button" class="notes_brush_pill" data-brush-color="yellow">🟡</button>
+            <button type="button" id="notes_clear_shapes_btn" class="sidebar_tool_pill" style="margin-left:auto;">🧹 Borrar flechas</button>
+          </div>
+          <textarea id="notes_comment_input" rows="3" placeholder="Escribe tu nota o plan..." class="notes_textarea"></textarea>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px;">
+            <span id="notes_status_msg" style="font-size:1.15rem;"></span>
+            <button type="button" id="notes_save_btn" class="primary v4_compact_btn">💾 Guardar en PGN</button>
+          </div>
+        </div>
+        <div id="study_stockfish_box" class="study_stockfish_box hidden">
+          <div class="sf_header_row">
+            <span><b>Evaluación Stockfish WASM</b> <span id="sf_depth_label" class="sf_depth_label">d0</span></span>
+            <span id="sf_score_badge" class="sf_score_badge">0.00</span>
+          </div>
+          <div class="sf_eval_bar_track">
+            <div id="sf_eval_bar_white" class="sf_eval_bar_white" style="width: 50%;"></div>
+          </div>
+          <div id="sf_pv_line" class="sf_pv_line">—</div>
+        </div>
+        <div id="study_move_tree_box" class="study_move_tree_box hidden"></div>
+        <div id="comments" class="study_comments"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="options_area options_grid_3col">
+  <div class="option_item">
+    <a class="icon" data-icon="!" id="play_stockfish" href="<%= Routes.page_path(@conn, :play_stockfish, @locale) %>#rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" title="<%= dgettext "study", "Play against Stockfish" %>"><%= dgettext "study", "Play against Stockfish" %></a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="/" id="analysis_board" href="https://lichess.org/analysis"
+    title="<%= dgettext "study", "Analyze this position with the Lichess Analysis Board" %>"><%= dgettext "study", "Analyze position" %></a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="." id="reset_line"><%= dgettext("study", "Reset line") %></a>
+  </div>
+  <div class="option_item">
+    <%= if !@study.favorites do %>
+      <%= link dgettext("study", "Favorite study"), to: Routes.study_path(@conn, :favorite_study, @study.slug), method: :post, class: "icon", "data-icon": "#" %>
+    <% else %>
+      <%= link dgettext("study" ,"Unfavorite study"), to: Routes.study_path(@conn, :unfavorite_study, @study.slug), method: :post, class: "icon", "data-icon": "\"" %>
+    <% end %>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="-" id="arrows_toggle">placeholder</a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="3" id="comments_toggle" title="<%= dgettext("study", "Option to control when comments are displayed") %>">placeholder</a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="(" id="line_review" title="<%= dgettext("study", "At the end of lines the board is only reset after 3 seconds giving you time to review the final position.") %>">placeholder</a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="-" id="arrow_type" title="<%= dgettext("study", "Option to control the type of hints shown. 'Moves' means arrows are displayed for all playable moves in the study. 'Annotations' are arrows and circles from the study or PGN file. These can be created at Lichess.org and other sites.") %>">placeholder</a>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="(" id="move_delay"><%= dgettext("study", "Move delay:") %> <span id="move_delay_time">placeholder</span></a>
+  </div>
+  <div class="option_item">
+    <div id="max_depth_container" title="<%= dgettext("study", "Lets you choose how many moves deep in the repertoire to train. The highest value you can choose is the length of the longest line. Set to a lower value to train against a more shallow subset of the repertoire, and to the highest value to train against the full repertoire.") %>">
+      <a class="icon" data-icon="+"><%= dgettext("study", "Max depth: ") %></a>
+      <a id="max_depth_label" class="max_depth_label">placeholder</a>
+      <a id="max_depth_sub" class="max_depth_ctrl" role="button">-</a><input type="range" id="max_depth_range" class="max_depth_range" min="1" max="1"><a id="max_depth_add" class="max_depth_ctrl" role="button">+</a>
+    </div>
+  </div>
+  <div class="option_item">
+    <a class="icon" data-icon="$" id="key_move" title="<%= dgettext("study", "Don't repeat the early moves that are already known. Skips to the first branching move in the study.") %>">placeholder</a>
+  </div>
+  <div class="option_item">
+    <span class="repeat_error_wrap">
+      <a class="icon" data-icon="." id="repeat_from_error" role="button" title="Salta a la última posición donde cometiste un error">Repetir desde el error</a>
+      <a id="repeat_error_auto_toggle" class="repeat_error_auto_pill" role="button" title="Activa para repetir automáticamente desde el error al terminar la línea">auto: no</a>
+    </span>
+  </div>
+</div>
+
+<div class="study_chapter_toolbar">
+  <div class="srs_toolbar_strip">
+    <div class="srs_stats_badges">
+      <span id="srs_due_badge" class="srs_pill">📅 0 pendientes hoy</span>
+      <span id="srs_mastery_badge" class="srs_pill">✓ 0/0 dominadas (0%)</span>
+    </div>
+    <button type="button" id="smart_review_btn" class="secondary chapter_tool_btn">🔥 Repasar débiles</button>
+  </div>
+
+  <div class="v5_study_controls_strip">
+    <div class="v5_control_chip">
+      <label for="depth_trainer_select" style="margin:0; font-size:1.15rem;">Profundidad:</label>
+      <select id="depth_trainer_select" class="v4_compact_select">
+        <option value="0">Completa</option>
+        <option value="6">6 jug.</option>
+        <option value="8">8 jug.</option>
+        <option value="10">10 jug.</option>
+        <option value="12">12 jug.</option>
+        <option value="16">16 jug.</option>
+      </select>
+    </div>
+    <button type="button" id="only_key_moves_btn" class="secondary chapter_tool_btn">🔑 Solo jugadas clave</button>
+    <button type="button" id="toggle_alt_move_btn" class="secondary chapter_tool_btn active" title="Activar/desactivar aviso no punitivo de jugadas alternativas o transposiciones">🔄 Alt Move</button>
+    <button type="button" id="toggle_learn_mode_btn" class="secondary chapter_tool_btn">📖 Modo Learn</button>
+    <select id="blitz_trainer_select" class="v4_compact_select">
+      <option value="0">⏱ Sin reloj</option>
+      <option value="5">⏱ 5s</option>
+      <option value="10">⏱ 10s</option>
+      <option value="15">⏱ 15s</option>
+      <option value="30">⏱ 30s</option>
+    </select>
+    <button type="button" id="toggle_zen_mode_btn" class="secondary chapter_tool_btn">🧘 Modo Zen</button>
+  </div>
+
+  <div id="study_learn_bar" class="v5_learn_bar hidden">
+    <span id="learn_stage_badge" class="mixed_badge_tag">Tramo 1</span>
+    <span id="learn_phase_text" style="font-weight:600;">—</span>
+    <button type="button" id="learn_skip_demo_btn" class="primary v4_compact_btn" style="margin-left:auto;">⏭ Practicar tramo ya</button>
+  </div>
+
+  <div class="study_progress_block">
+    <a style="display: block; padding-bottom: 5px;" href="#" data-icon="+" class="icon modal_open" id="progress"><%= dgettext("study","Progress") %></a>
+    <div id="chapter_progress"></div>
+  </div>
+
+  <div class="study_chapter_controls_row">
+    <div class="chapter_selection_modern" id="chapter_picker_wrapper">
+      <label for="chapter_picker_btn"><span id="chapter_count_label" data-base-label="<%= dgettext "study", "Chapter Selection" %>"><%= dgettext "study", "Chapter Selection" %></span></label>
+      <div class="chapter_picker_bar">
+        <button type="button" id="chapter_prev_btn" class="chapter_nav_btn" title="Anterior">◀</button>
+        <button type="button" id="chapter_picker_btn" class="chapter_picker_trigger" aria-haspopup="listbox" aria-expanded="false">
+          <span id="chapter_picker_current_text">...</span>
+          <span class="chapter_picker_caret">▾</span>
+        </button>
+        <button type="button" id="chapter_next_btn" class="chapter_nav_btn" title="Siguiente">▶</button>
+      </div>
+      <div id="chapter_picker_dropdown" class="chapter_picker_dropdown hidden">
+        <div class="chapter_picker_search_wrap">
+          <input type="text" id="chapter_picker_search" placeholder="Filtrar partida / capítulo..." autocomplete="off">
+        </div>
+        <div id="chapter_picker_list" class="chapter_picker_list" role="listbox"></div>
+      </div>
+      <select id="chapter_select" class="hidden"></select>
+    </div>
+
+    <div class="chapter_action_buttons">
+      <button type="button" id="play_line_btn" class="secondary chapter_tool_btn">▶ Reproducir línea</button>
+      <button type="button" id="random_line_pos_btn" class="secondary chapter_tool_btn">🎲 Posición aleatoria</button>
+      <button type="button" id="pause_chapter_btn" class="secondary chapter_tool_btn">⏸ Pausar</button>
+      <%= if @study.is_owner do %>
+        <button type="button" id="edit_variant_pgn_btn" class="secondary chapter_tool_btn">✏️ Editar PGN de la variante</button>
+        <button type="button" id="split_study_btn" class="secondary chapter_tool_btn">✂️ Separar en capítulos</button>
+        <button type="button" id="download_study_pgn_btn" class="secondary chapter_tool_btn">⬇ Descargar PGN</button>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div class="highlight clicking_turns_on_hints">
+  <b><%= dgettext "study", "Description" %></b>
+  <p><%= @study.description %></p>
+
+  <%= if @study.is_owner do %>
+    <p><%= link (dgettext "study", "Edit"), to: Routes.study_path(@conn, :edit, @locale, @study) %></p>
+  <% end %>
+
+  <b><%= dgettext "study", "Creator" %></b>
+  <p><%= link @study.user.username, to: Routes.user_profile_path(@conn, :show, @locale, @study.user.username) %></p>
+
+  <b><%= dgettext "study", "Opening"%></b>
+  <p><%= link @opening.name, to: Routes.opening_path(@conn, :show, @locale, @opening.slug) %></p>
+</div>
+
+<hr>
+<%= render ListudyWeb.CommentView, "show_comments.html", type: "study", id: Integer.to_string(@study.id), action: Routes.comment_path(@conn, :new_comment), conn: @conn %>
+<%= render ListudyWeb.CommentView, "comment_form.html", type: "study", id: Integer.to_string(@study.id), action: Routes.comment_path(@conn, :new_comment), conn: @conn %>
+
+
+
+<link rel="stylesheet" href="<%= Routes.static_path(@conn, "/css/chessground.css") %>"/>
+<script defer type="text/javascript" src="<%= Routes.static_path(@conn, "/js/study.js") %>"></script>
+<script <%= raw ListudyWeb.Plugs.CSP.put_nonce(@conn) %>>
+  function clean_pgn(pgn) {
+    pgn = String(pgn || '');
+    pgn = pgn.replace(/^\ufeff/, '').replace(/\ufeff/g, '');
+    pgn = pgn.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    pgn = pgn.replace(/&gt;/g, '>');
+    pgn = pgn.replace(/&lt;/g, '<');
+    pgn = pgn.replace(/&quot;/g, '"');
+    pgn = pgn.replace(/&#39;/g, "'");
+    return pgn;
+  }
+  window.clean_pgn = clean_pgn;
+  var study_id = "<%= @study.slug %>".split("-")[0];
+  window.study_id = study_id;
+  <%= if byte_size(@study.pgn || "") > 100_000 do %>
+  var pgn = "";
+  window.pgn_url = "/study_pgn/" + study_id + ".pgn";
+  <% else %>
+  window.raw_pgn = `<%= javascript_escape @study.pgn %>`;
+  var pgn = clean_pgn(window.raw_pgn);
+  <% end %>
+  var color = "<%= @study.color %>";
+  <%= if Pow.Plug.current_user(@conn) do %>
+  var logged_in = true;
+  <% else %>
+  var logged_in = false;
+  <% end %>
+
+  var i18n = window.i18n = {};
+  i18n.info_intro = "<%= dgettext "study", "Starting training." %>";
+  i18n.info_arrows = "<%= dgettext "study", "By default arrows will provide hints to show which moves are in this study. Using the options below you can control for how many moves the arrows/hints should stay visible. By default they stay visible until all moves in a position has been played twice. Any non-playable arrow annotations from the study or PGN file will appear as transparent arrows." %>";
+  i18n.error_wrong_move = "<%= dgettext "study", "This move is not in the study, try again." %>";
+  i18n.success_right_move = "<%= dgettext "study", "Right move!" %>";
+  i18n.success_end_of_line = "<%= dgettext "study", "You reached the end of this line." %>";
+  i18n.translation_chapter = "<%= dgettext "study", "Chapter" %>";
+  i18n.suggestion_first_pgn_arrow = "<%= raw dgettext "study", "The transparent arrows are arrows stored in the study. These don't indicate playable moves but are commonly used to indicate threats, alternative lines, and future ideas." %>";
+  i18n.suggestion_first_neglected_move = "<%= dgettext "study", "One of the moves in the position has been played more than others and is marked with a thinner outline. To give all lines equal attention, play one of the other moves!" %>";
+  i18n.suggestion_favorite = "<%= dgettext "study", "If you like this study make sure to favorite it to have it listed under Your Studies" %>";
+  i18n.suggestion_share = "<%= dgettext "study", "Do you like this study? Share it with your friends." %>";
+  i18n.suggestion_account = "<%= dgettext "study", "Create an account to get all the features of Listudy and upload your own studies." %>";
+  i18n.suggestion_comment = "<%= dgettext "study", "Do you have feedback, suggestions or do you want to say something nice? Comment on the study below." %>";
+  i18n.suggestion_100moves = "<%= dgettext "study", "You learned 100 moves today. Maybe take a break or come back tomorrow to get the full training effect." %>";
+  i18n.suggestion_250moves = "<%= raw dgettext "study", "You learned 250 moves today. For the best training effect come back tomorrow. Or don't, I'm just text not a cop." %>";
+  i18n.arrows_new2x = "<%= dgettext "study", "Hints: until played 2x" %>";
+  i18n.arrows_new5x = "<%= dgettext "study", "Hints: until played 5x" %>";
+  i18n.arrows_always = "<%= dgettext "study", "Hints: always on" %>";
+  i18n.arrows_hidden = "<%= dgettext "study", "Hints: hidden" %>";
+  i18n.arrow_type_both = "<%= raw dgettext "study", "Hints: moves & annotations" %>";
+  i18n.arrow_type_playable = "<%= dgettext "study", "Hints: playable moves only" %>";
+  i18n.arrow_type_pgn = "<%= dgettext "study", "Hints: annotations only" %>";
+  i18n.review_slow = "<%= dgettext "study", "Board reset delay: slow" %>";
+  i18n.review_fast = "<%= dgettext "study", "Board reset delay: fast" %>";
+  i18n.key_move_enabled = "<%= dgettext "study", "Jump to key move: on" %>";
+  i18n.key_move_disabled = "<%= dgettext "study", "Jump to key move: off" %>";
+  i18n.slow = "<%= dgettext "study", "slow" %>";
+  i18n.fast = "<%= dgettext "study", "fast" %>";
+  i18n.medium = "<%= dgettext "study", "medium" %>";
+  i18n.instant = "<%= dgettext "study", "instant" %>";
+  i18n.comments_when_arrows = "<%= dgettext "study", "Comments: when hints show" %>";
+  i18n.comments_always_on = "<%= dgettext "study", "Comments: always on" %>";
+  i18n.comments_hidden = "<%= dgettext "study", "Comments: hidden" %>";
+  i18n.confirm_reset_progress = "<%= dgettext "study", "Are you sure you want to delete your study progress?" %>";
+  i18n.response = "<%= dgettext "study", "response" %>";
+  i18n.max_depth = "<%= dgettext "study", "Max depth: " %>";
+  i18n.overlay_playable_move = "<%= dgettext "study", "Opaque arrows with a black outline are playable moves" %>";
+  i18n.overlay_playable_short = "<%= dgettext "study", "Playable" %>";
+  i18n.overlay_pgn_arrow = "<%= dgettext "study", "Transparent arrows come from the study and are not playable" %>";
+  i18n.overlay_pgn_arrow_only = "<%= dgettext "study", "Transparent arrows come from the study and are hints only" %>";
+  i18n.overlay_frequently_played = "<%= dgettext "study", "Moves that have been played before are shown with a thinner outline" %>";
+  i18n.repeat_from_error_label = "Repetir desde el error";
+  i18n.auto_on_label = "auto: sí";
+  i18n.auto_off_label = "auto: no";
+  i18n.move_short = "jug.";
+</script>
+
+<div id="progress_modal" class="modal">
+  <div class="modal-content">
+    <span class="modal_close">&times;</span>
+    <h3><%= dgettext("study","Study Progress")%></h3>
+    <div class="study_progress" id="study_progress"></div>
+    <button id="study_progress_reset" class="primary"><%= dgettext("study", "Reset progress") %></button>
+  </div>
+</div>
+
+<div id="edit_variant_pgn_modal" class="modal">
+  <div class="modal-content variant_pgn_modal_content modal_flex_card">
+    <div class="modal_fixed_header">
+      <span class="modal_close" id="close_variant_pgn_modal">&times;</span>
+      <h3 style="margin-bottom:0.2em;">Editar PGN de la variante</h3>
+      <p id="edit_variant_pgn_subtitle" style="opacity:0.85; font-weight:600; margin-bottom:0;"></p>
+    </div>
+    <div class="modal_scroll_body">
+      <div id="edit_variant_pgn_error" class="variant_pgn_error hidden"></div>
+      <textarea id="edit_variant_pgn_textarea" class="variant_pgn_textarea" rows="12" spellcheck="false"></textarea>
+    </div>
+    <div class="modal_fixed_footer">
+      <button type="button" id="cancel_variant_pgn_btn" class="secondary" style="margin-bottom:0">Cancelar</button>
+      <button type="button" id="save_variant_pgn_btn" class="primary" style="margin-bottom:0">Guardar variante</button>
+    </div>
+  </div>
+</div>
+
+<div id="split_study_modal" class="modal">
+  <div class="modal-content split_modal_content modal_flex_card">
+    <div class="modal_fixed_header">
+      <span class="modal_close" id="close_split_study_modal">&times;</span>
+      <h3 style="margin-bottom:0.5em;">✂️ Separar estudio en capítulos</h3>
+      <div class="split_mode_tabs" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">
+        <button type="button" class="split_mode_tab active" data-split-mode="tree">1. Dividir variantes / árbol</button>
+        <button type="button" class="split_mode_tab" data-split-mode="filter">2. Extraer por filtro o rango</button>
+        <button type="button" class="split_mode_tab" data-split-mode="blocks">3. Dividir en bloques de N</button>
+      </div>
+    </div>
+    <div class="modal_scroll_body">
+      <div id="split_panel_tree">
+        <label for="split_tree_scope">¿Qué árbol deseas separar?</label>
+        <select id="split_tree_scope" class="big_input">
+          <option value="current">Solo el capítulo actual</option>
+          <option value="all">Todos los capítulos del estudio</option>
+        </select>
+        <label for="split_tree_depth">Separar ramificaciones hasta jugada Nº (0 = todas):</label>
+        <input type="number" id="split_tree_depth" class="big_input" min="0" max="60" value="0">
+        <label for="split_tree_dest">¿Dónde guardar?</label>
+        <select id="split_tree_dest" class="big_input">
+          <option value="replace">Reemplazar dentro de este estudio</option>
+          <option value="new_study">Crear como nuevo estudio</option>
+        </select>
+        <div id="split_tree_title_wrap" class="hidden">
+          <label for="split_tree_new_title">Título nuevo estudio:</label>
+          <input type="text" id="split_tree_new_title" class="big_input">
+        </div>
+      </div>
+      <div id="split_panel_filter" class="hidden">
+        <label for="split_filter_query">Filtrar por texto:</label>
+        <input type="text" id="split_filter_query" class="big_input">
+        <div class="row">
+          <div class="one-half column"><label for="split_filter_from">Desde #:</label><input type="number" id="split_filter_from" class="big_input" min="1" value="1"></div>
+          <div class="one-half column"><label for="split_filter_to">Hasta #:</label><input type="number" id="split_filter_to" class="big_input" min="1" value="1"></div>
+        </div>
+        <label for="split_filter_title">Título nuevo estudio:</label>
+        <input type="text" id="split_filter_title" class="big_input">
+        <label><input type="checkbox" id="split_filter_move"> Mover capítulos</label>
+      </div>
+      <div id="split_panel_blocks" class="hidden">
+        <label for="split_block_size">Capítulos por estudio:</label>
+        <input type="number" id="split_block_size" class="big_input" min="1" value="50">
+        <label for="split_block_title">Título base:</label>
+        <input type="text" id="split_block_title" class="big_input" value="<%= @study.title %>">
+      </div>
+      <div id="split_preview_box" class="split_preview_box" style="white-space:pre-wrap;"></div>
+    </div>
+    <div class="modal_fixed_footer">
+      <button type="button" id="cancel_split_study_btn" class="secondary" style="margin-bottom:0">Cancelar</button>
+      <button type="button" id="confirm_split_study_btn" class="primary" style="margin-bottom:0">✂️ Ejecutar separación</button>
+    </div>
+  </div>
+</div>
+
+<div id="shortcuts_modal" class="modal">
+  <div class="modal-content variant_pgn_modal_content">
+    <span class="modal_close" id="close_shortcuts_modal">&times;</span>
+    <h3>⌨️ Atajos de teclado rápidos</h3>
+    <div class="shortcuts_grid">
+      <div class="shortcut_row"><span>Mostrar pistas y comentarios</span><span><kbd class="key_badge">Space</kbd> / <kbd class="key_badge">H</kbd></span></div>
+      <div class="shortcut_row"><span>Reproducir / detener línea</span><kbd class="key_badge">P</kbd></div>
+      <div class="shortcut_row"><span>Reiniciar línea</span><kbd class="key_badge">R</kbd></div>
+      <div class="shortcut_row"><span>Repetir desde el error</span><kbd class="key_badge">E</kbd></div>
+      <div class="shortcut_row"><span>Posición aleatoria</span><kbd class="key_badge">A</kbd></div>
+      <div class="shortcut_row"><span>Cola inteligente (débiles/hoy)</span><kbd class="key_badge">F</kbd></div>
+      <div class="shortcut_row"><span>Árbol visual de jugadas</span><kbd class="key_badge">M</kbd></div>
+      <div class="shortcut_row"><span>Stockfish en vivo</span><kbd class="key_badge">S</kbd></div>
+      <div class="shortcut_row"><span>Capítulo anterior / siguiente</span><span><kbd class="key_badge">←</kbd> <kbd class="key_badge">→</kbd></span></div>
+      <div class="shortcut_row"><span>Ayuda de atajos</span><kbd class="key_badge">?</kbd></div>
+    </div>
+  </div>
+</div>
+
+
+

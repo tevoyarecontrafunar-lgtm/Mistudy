@@ -1,0 +1,99 @@
+========================================================================
+  LISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE DE PARTIDAS (v5.0.2)
+========================================================================
+
+USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
+1. Coloca "listudy-portable.exe" en cualquier carpeta (o memoria USB).
+   (Si actualizas desde v1/v2/v3/v4, cierra la consola anterior y
+   reemplaza "listudy-portable.exe" conservando tu carpeta "listudy_data":
+   todos tus estudios, árbol ECO y progreso SRS son 100% compatibles).
+2. Haz doble clic sobre "listudy-portable.exe".
+3. Se abrirá automáticamente tu navegador en:
+     http://127.0.0.1:4000/es
+4. Todos tus estudios, archivos PGN, estadísticas y progreso se guardan
+   localmente en la carpeta "listudy_data".
+
+NOVEDADES EN LA VERSION v5.0.2 (COMPATIBILIDAD UNIVERSAL DE PGN):
+- Lector de PGN de dos etapas: importa en menos de 1 segundo cursos de
+  cientos de capitulos (probado con 698 capitulos) y valida cada capitulo
+  solo cuando lo abres, sin bloqueos ni cierres inesperados.
+- Lee PGN de Chessable, ChessBase, Lichess e Informant: simbolos de
+  evaluacion pegados a la jugada (+-, -+, ±, ∓, =, ∞, ⩲, ⩱, □, N...),
+  notacion en español (D, T, A, C, R) dentro de variantes, comentarios
+  fuera de lugar, parentesis con texto, partidas sin "*" final.
+- Soporta jugadas nulas "--" (capitulos de maniobras/planes) y
+  capitulos solo de notas (Introduccion) que se muestran como lectura.
+- Repara automaticamente FEN corruptos y elimina solo la jugada erronea
+  de una linea (conservando todo lo valido anterior).
+- Archivos con BOM, UTF-16, Latin-1/Windows-1252 y saltos CRLF.
+- El titulo del estudio se rellena con el nombre del archivo .pgn.
+- 100% compatible con tus estudios y progreso SRS de v1–v5.0.1.
+
+NOVEDADES EN LA VERSION v5 (SOBRE LA BASE COMPLETA DE v1–v4):
+- Control de Profundidad Progresiva (Depth Trainer) y "Solo jugadas clave":
+    • Selector de Profundidad por estudio (Completa | 6 | 8 | 10 | 12 | 16 jug.)
+      para completar variantes limpiamente sin llegar necesariamente al final.
+    • Botón "🔑 Solo jugadas clave" (atajo K): avanza automáticamente por
+      jugadas rutinarias y solo te detiene en jugadas anotadas (!, !!, !?)
+      o con comentarios/flechas en el PGN.
+- Detector inteligente de Transposiciones y Alternativas Válidas (🔄 Alt Move):
+    • Si juegas una respuesta válida que pertenece a otro capítulo o
+      sub-variante del mismo estudio, aparece un aviso amarillo informativo
+      sin penalizar el SRS, sin registrar fallo y sin romper tu racha.
+    • Optimizado en tiempo real para estudios de cientos/miles de capítulos;
+      puede desactivarse/activarse en 1 clic desde el botón "🔄 Alt Move" o
+      desde Ajustes 🎨 (modo estricto).
+- Modo Learn por tramos + Ritmo SRS + Pausar capítulos + Meta diaria:
+    • "📖 Aprender" (atajo L): enseña y evalúa capítulos largos en bloques
+      acumulativos de 4 en 4 jugadas (demostración + tu turno sin pistas).
+    • Ritmo SRS configurable en Ajustes 🎨 (Relajado ×1.5, Normal ×1.0,
+      Torneo ×0.5).
+    • Botón "⏸ Pausar" junto al selector de capítulo: excluye capítulos
+      dominados de "📅 Hoy", "🔥 Repasar débiles", previsión 7d y "🎲 Al azar".
+    • Meta diaria configurable (30 / 50 / 100 o libre) visible en Inicio y Estudio.
+- Veredicto Stockfish local en el Auditor de Repertorio (/es/audit):
+    • Botón "🧠 Evaluar desviaciones con Stockfish (local)" usando stockfish.wasm
+      100% offline para clasificar cada desviación como Error grave (> 1.0),
+      Imprecisión (0.45–1.0) o Alternativa jugable (< 0.45).
+- Backup y Restauración completa de listudy_data/ en 1 clic:
+    • Botones "💾 Exportar backup (.zip)" y "📥 Restaurar backup" (combinar o
+      reemplazar) en Inicio y Ajustes sin reiniciar el servidor.
+- Tableros, Piezas (Chess.com + Cristal), Sonidos Individuales y Exportar PGN:
+    • 6 estilos de tablero (incl. Verde torneo, Madera/Nogal y Cristal/Glass) y
+      6 sets de piezas (incl. Cburnett, Merida, Alpha, Neo, Clásico y Cristal).
+    • Mezclador de sonidos independiente (activar/desactivar, volumen y prueba)
+      para Movimiento, Captura, Acierto y Error.
+    • Botón "⬇ Descargar PGN" directo en el estudio (guarda notas pendientes).
+- Tres mejoras rápidas de experiencia (UX):
+    • Modo Zen / Enfoque (atajo Z o botón 🧘) con tablero centrado y salida rápida.
+    • Selector Blitz Trainer sincronizado + barra visual de reloj bajo el tablero
+      (al expirar el tiempo muestra pista sin bloquear la sesión).
+    • Mini-barra rápida bajo el tablero: 📋 FEN en 1 clic, Girar (F), Pista (H),
+      Reiniciar (R), Buscar capítulos (/), Zen (Z) y modal de Atajos (?).
+
+ATAJOS DE TECLADO RAPIDOS EN EL ESTUDIO:
+    Space / H : Mostrar pistas y comentarios
+    P         : Reproducir / detener la línea paso a paso
+    R         : Reiniciar línea desde el inicio
+    E         : Repetir inmediatamente desde el último error
+    A         : Posición aleatoria de la línea
+    F         : Girar el tablero (Blancas / Negras)
+    Q         : Activar / desactivar cola inteligente (débiles / hoy)
+    Z         : Activar / salir de Modo Zen / Enfoque
+    /         : Abrir buscador / filtro rápido de capítulos
+    K         : Activar / desactivar Solo jugadas clave
+    L         : Activar / desactivar Modo Learn por tramos
+    M         : Mostrar / ocultar árbol visual de jugadas
+    S         : Mostrar / ocultar evaluación Stockfish en vivo
+    B         : Activar / desactivar modo a ciegas
+    V         : Espiar piezas durante 1.5 segundos (en modo a ciegas)
+    T         : Activar / desactivar reloj por jugada (Blitz)
+    N         : Abrir / cerrar editor visual de notas y flechas
+    ← / →     : Capítulo anterior / siguiente
+    Esc       : Cerrar ayuda o salir de Modo Zen
+    ?         : Ventana de ayuda de atajos
+
+OPCIONES AVANZADAS POR LINEA DE COMANDOS (OPCIONAL):
+  listudy-portable.exe -port 4050 -no-browser -data-dir "D:\MisEstudiosAjedrez"
+
+Basado en Listudy por Arne Vogel (https://github.com/ArneVogel/listudy) - Licencia AGPL-3.0.

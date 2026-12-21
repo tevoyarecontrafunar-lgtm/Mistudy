@@ -1,0 +1,67 @@
+const success_div = "success";
+const error_div = "error";
+const info_div = "info";
+const suggestion_div = "suggestion";
+const warning_div = "warning_box";
+
+function clear_all_text() {
+    set_text(error_div, "");
+    set_text(warning_div, "");
+    set_text(info_div, "");
+    set_text(success_div, "");
+    set_text(suggestion_div, "");
+}
+
+function set_text(id, text, extra = { bold_text: "", symbol: "" }) {
+    let div = document.getElementById(id);
+
+    let prefix_symbol = "";
+    if (div == null) {
+        return;
+    }
+    if (text && text.length > 0) {
+        div.classList.remove("hidden");
+        switch (id) {
+            case success_div:
+                prefix_symbol = "✓";
+                break;
+            case warning_div:
+                prefix_symbol = "⚠️";
+                break;
+            case info_div:
+                prefix_symbol = "🛈";
+                break;
+            case error_div:
+                prefix_symbol = "✕";
+                break;
+            default:
+                break;
+        }
+        if (extra.symbol != undefined && extra.symbol != "") {
+            prefix_symbol = extra.symbol;
+        }
+    } else {
+        div.classList.add("hidden");
+    }
+
+    let div_close = div.querySelector(".close_button");
+    if (div_close != undefined) {
+        div_close.onclick = () => { div.classList.add("hidden"); };
+    }
+
+    set_text_content(id + "_text", text || "");
+    set_text_content(id + "_symbol", prefix_symbol);
+    set_text_content(id + "_bold", extra.bold_text);
+    try {
+        window.dispatchEvent(new CustomEvent("listudy-infobox-updated"));
+    } catch (_e) {}
+}
+
+function set_text_content(id, content) {
+    let element = document.getElementById(id);
+    if (element != null) {
+        element.textContent = content;
+    }
+}
+
+export { set_text, clear_all_text, success_div, info_div, error_div, suggestion_div, warning_div };

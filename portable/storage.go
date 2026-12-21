@@ -1,0 +1,661 @@
+package main
+
+import (
+	"bytes"
+	"crypto/rand"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"math/big"
+	"os"
+	"path/filepath"
+	"regexp"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+	"unicode/utf16"
+	"unicode/utf8"
+)
+
+type Study struct {
+	ID           string    `json:"id"`
+	Slug         string    `json:"slug"`
+	Title        string    `json:"title"`
+	Description  string    `json:"description"`
+	Color        string    `json:"color"` // "white" or "black"
+	IsTactics    bool      `json:"is_tactics,omitempty"`
+	OpeningIndex int       `json:"opening_index"`
+	ECOCode      string    `json:"eco_code,omitempty"`
+	ECOLabelES   string    `json:"eco_label_es,omitempty"`
+	ECOLabelEN   string    `json:"eco_label_en,omitempty"`
+	DueCount     int       `json:"due_count"`
+	MasteryPct   int       `json:"mastery_pct"`
+	LichessStudy string    `json:"lichess_study,omitempty"`
+	Favorite     bool      `json:"favorite"`
+	GameCount    int       `json:"game_count"`
+	SizeBytes    int64     `json:"size_bytes"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
+}
+
+func (s Study) OpeningName() string {
+	if s.OpeningIndex >= 0 && s.OpeningIndex < len(defaultOpenings) {
+		return defaultOpenings[s.OpeningIndex]
+	}
+	return defaultOpenings[0]
+}
+
+func (s Study) OpeningDisplay(locale string) string {
+	if s.ECOCode != "" {
+		if locale == "en" && s.ECOLabelEN != "" {
+			return s.ECOLabelEN
+		}
+		if locale != "en" && s.ECOLabelES != "" {
+			return s.ECOLabelES
+		}
+		if lbl := ResolveECOLabel(s.ECOCode, locale); lbl != "" {
+			return lbl
+		}
+		return s.ECOCode
+	}
+	return s.OpeningName()
+}
+
+func resolveStudyECO(ecoChoice string, pgnBytes []byte) (code, labelES, labelEN string) {
+	choice := strings.ToUpper(strings.TrimSpace(ecoChoice))
+	if choice == "NONE" {
+		return "", "", ""
+	}
+	if choice != "" && choice != "AUTO" {
+		if grp, ok := ecoCodeMap[choice]; ok {
+			if len(pgnBytes) > 0 {
+				if detCode, detES, detEN := DetectECOFromPGN(pgnBytes); detCode == choice {
+					return detCode, detES, detEN
+				}
+			}
+			return grp.Code, grp.FullLabel("es"), grp.FullLabel("en")
+		}
+	}
+	if len(pgnBytes) > 0 {
+		return DetectECOFromPGN(pgnBytes)
+	}
+	return "", "", ""
+}
+
+func (s Study) HumanSize() string {
+	if s.SizeBytes < 1024 {
+		return fmt.Sprintf("%d B", s.SizeBytes)
+	}
+	if s.SizeBytes < 1024*1024 {
+		return fmt.Sprintf("%.1f KB", float64(s.SizeBytes)/1024.0)
+	}
+	return fmt.Sprintf("%.2f MB", float64(s.SizeBytes)/(1024.0*1024.0))
+}
+
+type Store struct {
+	mu          sync.RWMutex
+	progressMu  sync.Mutex
+	baseDir     string
+	pgnDir      string
+	progressDir string
+	metaFile    string
+	studies     []Study
+}
+
+func atomicWriteFile(destPath string, data []byte) error {
+	f, err := os.CreateTemp(filepath.Dir(destPath), ".tmp-*")
+	if err != nil {
+		return os.WriteFile(destPath, data, 0o644)
+	}
+	tmpName := f.Name()
+	if _, err := f.Write(data); err != nil {
+		_ = f.Close()
+		_ = os.Remove(tmpName)
+		return err
+	}
+	if err := f.Close(); err != nil {
+		_ = os.Remove(tmpName)
+		return err
+	}
+	_ = os.Chmod(tmpName, 0o644)
+	if err := os.Rename(tmpName, destPath); err != nil {
+		_ = os.Remove(tmpName)
+		return os.WriteFile(destPath, data, 0o644)
+	}
+	return nil
+}
+
+func NewStore(baseDir string) (*Store, error) {
+	pgnDir := filepath.Join(baseDir, "study_pgn")
+	progressDir := filepath.Join(baseDir, "progress")
+	if err := os.MkdirAll(pgnDir, 0o755); err != nil {
+		return nil, err
+	}
+	if err := os.MkdirAll(progressDir, 0o755); err != nil {
+		return nil, err
+	}
+	st := &Store{
+		baseDir:     baseDir,
+		pgnDir:      pgnDir,
+		progressDir: progressDir,
+		metaFile:    filepath.Join(baseDir, "studies.json"),
+		studies:     []Study{},
+	}
+	if err := st.load(); err != nil {
+		return nil, err
+	}
+	return st, nil
+}
+
+func (st *Store) load() error {
+	data, err := os.ReadFile(st.metaFile)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return nil
+		}
+		return err
+	}
+	var loaded []Study
+	if err := json.Unmarshal(data, &loaded); err != nil {
+		return err
+	}
+	st.studies = loaded
+	return nil
+}
+
+func (st *Store) saveLocked() error {
+	data, err := json.MarshalIndent(st.studies, "", "  ")
+	if err != nil {
+		return err
+	}
+	return atomicWriteFile(st.metaFile, data)
+}
+
+// BackfillECO auto-detects ECO codes for any existing studies that do not yet have ECOCode populated.
+func (st *Store) BackfillECO() {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	changed := false
+	for i := range st.studies {
+		if st.studies[i].ECOCode != "" {
+			continue
+		}
+		pgnPath := filepath.Join(st.pgnDir, st.studies[i].ID+".pgn")
+		data, err := os.ReadFile(pgnPath)
+		if err != nil || len(data) == 0 {
+			continue
+		}
+		code, es, en := DetectECOFromPGN(data)
+		if code != "" {
+			st.studies[i].ECOCode = code
+			st.studies[i].ECOLabelES = es
+			st.studies[i].ECOLabelEN = en
+			changed = true
+		}
+	}
+	if changed {
+		_ = st.saveLocked()
+	}
+}
+
+func (st *Store) UpdateSRSSummary(slugOrID string, dueCount int, masteryPct int) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	for i, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == slugOrID || s.ID == idPrefix {
+			if dueCount < 0 {
+				dueCount = 0
+			}
+			if masteryPct < 0 {
+				masteryPct = 0
+			} else if masteryPct > 100 {
+				masteryPct = 100
+			}
+			if st.studies[i].DueCount != dueCount || st.studies[i].MasteryPct != masteryPct {
+				st.studies[i].DueCount = dueCount
+				st.studies[i].MasteryPct = masteryPct
+				_ = st.saveLocked()
+			}
+			return
+		}
+	}
+}
+
+func (st *Store) CountByECO() map[string]int {
+	st.mu.RLock()
+	defer st.mu.RUnlock()
+	counts := make(map[string]int)
+	for _, s := range st.studies {
+		if s.ECOCode != "" {
+			counts[s.ECOCode]++
+		}
+	}
+	return counts
+}
+
+func (st *Store) ListAll() []Study {
+	st.mu.RLock()
+	defer st.mu.RUnlock()
+	out := make([]Study, len(st.studies))
+	copy(out, st.studies)
+	sort.Slice(out, func(i, j int) bool {
+		return out[i].UpdatedAt.After(out[j].UpdatedAt)
+	})
+	return out
+}
+
+func (st *Store) ListFavorites() []Study {
+	all := st.ListAll()
+	var favs []Study
+	for _, s := range all {
+		if s.Favorite {
+			favs = append(favs, s)
+		}
+	}
+	return favs
+}
+
+func (st *Store) Search(query string) []Study {
+	return st.SearchFiltered(query, "")
+}
+
+func (st *Store) SearchFiltered(query string, ecoFilter string) []Study {
+	all := st.ListAll()
+	q := strings.ToLower(strings.TrimSpace(query))
+	eco := strings.ToUpper(strings.TrimSpace(ecoFilter))
+	if q == "" && eco == "" {
+		return all
+	}
+	var matches []Study
+	for _, s := range all {
+		if eco != "" {
+			if len(eco) == 1 {
+				if !strings.HasPrefix(strings.ToUpper(s.ECOCode), eco) {
+					continue
+				}
+			} else if strings.ToUpper(s.ECOCode) != eco {
+				continue
+			}
+		}
+		if q != "" {
+			if !strings.Contains(strings.ToLower(s.Title), q) &&
+				!strings.Contains(strings.ToLower(s.Description), q) &&
+				!strings.Contains(strings.ToLower(s.OpeningName()), q) &&
+				!strings.Contains(strings.ToLower(s.ECOCode), q) &&
+				!strings.Contains(strings.ToLower(s.ECOLabelES), q) &&
+				!strings.Contains(strings.ToLower(s.ECOLabelEN), q) {
+				continue
+			}
+		}
+		matches = append(matches, s)
+	}
+	return matches
+}
+
+func (st *Store) GetBySlugOrID(slugOrID string) (Study, bool) {
+	st.mu.RLock()
+	defer st.mu.RUnlock()
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	for _, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == slugOrID || s.ID == idPrefix {
+			return s, true
+		}
+	}
+	return Study{}, false
+}
+
+func (st *Store) PGNPath(id string) string {
+	safeID := filepath.Base(strings.SplitN(id, "-", 2)[0])
+	return filepath.Join(st.pgnDir, safeID+".pgn")
+}
+
+func (st *Store) ProgressPath(id string) string {
+	safeID := filepath.Base(strings.SplitN(id, "-", 2)[0])
+	return filepath.Join(st.progressDir, safeID+".json")
+}
+
+func (st *Store) CreateStudy(title, desc, color string, openingIdx int, ecoChoice string, lichessURL string, favorite bool, pgnBytes []byte) (Study, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+
+	pgnBytes = normalizePGNBytes(pgnBytes)
+
+	id := randomAlnum(6)
+	for st.idExistsLocked(id) {
+		id = randomAlnum(6)
+	}
+	title = strings.TrimSpace(title)
+	if title == "" {
+		title = "Estudio " + id
+	}
+	desc = strings.TrimSpace(desc)
+	isTactics := false
+	if color == "tactics" {
+		isTactics = true
+		color = "white"
+	} else if color != "black" {
+		color = "white"
+	}
+	slug := id + "-" + slugify(title)
+	pgnPath := filepath.Join(st.pgnDir, id+".pgn")
+	if err := os.WriteFile(pgnPath, pgnBytes, 0o644); err != nil {
+		return Study{}, err
+	}
+
+	ecoCode, ecoES, ecoEN := resolveStudyECO(ecoChoice, pgnBytes)
+
+	now := time.Now().UTC()
+	study := Study{
+		ID:           id,
+		Slug:         slug,
+		Title:        title,
+		Description:  desc,
+		Color:        color,
+		IsTactics:    isTactics,
+		OpeningIndex: openingIdx,
+		ECOCode:      ecoCode,
+		ECOLabelES:   ecoES,
+		ECOLabelEN:   ecoEN,
+		LichessStudy: strings.TrimSpace(lichessURL),
+		Favorite:     favorite,
+		GameCount:    countPGNGames(pgnBytes),
+		SizeBytes:    int64(len(pgnBytes)),
+		CreatedAt:    now,
+		UpdatedAt:    now,
+	}
+	st.studies = append(st.studies, study)
+	if err := st.saveLocked(); err != nil {
+		return Study{}, err
+	}
+	return study, nil
+}
+
+func (st *Store) UpdateStudy(slugOrID, title, desc, color string, openingIdx int, ecoChoice string, lichessURL string, favorite bool, newPGN []byte, appendMode bool) (Study, bool, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	idx := -1
+	for i, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == idPrefix {
+			idx = i
+			break
+		}
+	}
+	if idx == -1 {
+		return Study{}, false, errors.New("study not found")
+	}
+
+	cur := st.studies[idx]
+	title = strings.TrimSpace(title)
+	if title != "" {
+		cur.Title = title
+		cur.Slug = cur.ID + "-" + slugify(title)
+	}
+	cur.Description = strings.TrimSpace(desc)
+	if color == "tactics" {
+		cur.IsTactics = true
+		if cur.Color != "black" {
+			cur.Color = "white"
+		}
+	} else if color == "black" {
+		cur.IsTactics = false
+		cur.Color = "black"
+	} else {
+		cur.IsTactics = false
+		cur.Color = "white"
+	}
+	cur.OpeningIndex = openingIdx
+	if strings.TrimSpace(lichessURL) != "" {
+		cur.LichessStudy = strings.TrimSpace(lichessURL)
+	}
+	cur.Favorite = favorite
+	cur.UpdatedAt = time.Now().UTC()
+
+	pgnPath := filepath.Join(st.pgnDir, cur.ID+".pgn")
+	pgnChanged := false
+	if len(newPGN) > 0 {
+		newPGN = normalizePGNBytes(newPGN)
+		finalPGN := newPGN
+		if appendMode {
+			if existing, err := os.ReadFile(pgnPath); err == nil && len(existing) > 0 {
+				finalPGN = append(normalizePGNBytes(existing), '\n', '\n')
+				finalPGN = append(finalPGN, newPGN...)
+			}
+		}
+		if err := os.WriteFile(pgnPath, finalPGN, 0o644); err != nil {
+			return Study{}, false, err
+		}
+		cur.GameCount = countPGNGames(finalPGN)
+		cur.SizeBytes = int64(len(finalPGN))
+		cur.ECOCode, cur.ECOLabelES, cur.ECOLabelEN = resolveStudyECO(ecoChoice, finalPGN)
+		pgnChanged = true
+	} else if strings.TrimSpace(ecoChoice) != "" {
+		existingPGN, _ := os.ReadFile(pgnPath)
+		cur.ECOCode, cur.ECOLabelES, cur.ECOLabelEN = resolveStudyECO(ecoChoice, existingPGN)
+	}
+
+	st.studies[idx] = cur
+	if err := st.saveLocked(); err != nil {
+		return Study{}, false, err
+	}
+	return cur, pgnChanged, nil
+}
+
+func (st *Store) SaveFullPGN(slugOrID string, pgnBytes []byte) (Study, error) {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+
+	pgnBytes = normalizePGNBytes(pgnBytes)
+
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	idx := -1
+	for i, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == slugOrID || s.ID == idPrefix {
+			idx = i
+			break
+		}
+	}
+	if idx == -1 {
+		return Study{}, errors.New("study not found")
+	}
+
+	cur := st.studies[idx]
+	pgnPath := filepath.Join(st.pgnDir, cur.ID+".pgn")
+	if err := atomicWriteFile(pgnPath, pgnBytes); err != nil {
+		return Study{}, err
+	}
+
+	cur.GameCount = countPGNGames(pgnBytes)
+	cur.SizeBytes = int64(len(pgnBytes))
+	if cur.ECOCode == "" {
+		cur.ECOCode, cur.ECOLabelES, cur.ECOLabelEN = DetectECOFromPGN(pgnBytes)
+	}
+	cur.UpdatedAt = time.Now().UTC()
+	st.studies[idx] = cur
+
+	if err := st.saveLocked(); err != nil {
+		return Study{}, err
+	}
+	return cur, nil
+}
+
+func (st *Store) SetFavorite(slugOrID string, fav bool) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	for i, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == idPrefix {
+			st.studies[i].Favorite = fav
+			return st.saveLocked()
+		}
+	}
+	return errors.New("study not found")
+}
+
+func (st *Store) DeleteStudy(slugOrID string) error {
+	st.mu.Lock()
+	defer st.mu.Unlock()
+	idPrefix := strings.SplitN(slugOrID, "-", 2)[0]
+	idx := -1
+	var target Study
+	for i, s := range st.studies {
+		if s.Slug == slugOrID || s.ID == idPrefix {
+			idx = i
+			target = s
+			break
+		}
+	}
+	if idx == -1 {
+		return errors.New("study not found")
+	}
+	st.studies = append(st.studies[:idx], st.studies[idx+1:]...)
+	_ = os.Remove(filepath.Join(st.pgnDir, target.ID+".pgn"))
+	_ = os.Remove(filepath.Join(st.progressDir, target.ID+".json"))
+	return st.saveLocked()
+}
+
+func (st *Store) idExistsLocked(id string) bool {
+	for _, s := range st.studies {
+		if s.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+func randomAlnum(n int) string {
+	const chars = "abcdefghijklmnopqrstuvwxyz0123456789"
+	var sb strings.Builder
+	for i := 0; i < n; i++ {
+		num, err := rand.Int(rand.Reader, big.NewInt(int64(len(chars))))
+		if err != nil {
+			sb.WriteByte('a')
+			continue
+		}
+		sb.WriteByte(chars[num.Int64()])
+	}
+	return sb.String()
+}
+
+var nonSlugRe = regexp.MustCompile(`[^a-z0-9]+`)
+var pgnTagHeaderRe = regexp.MustCompile(`^\[\s*[A-Za-z0-9_]+\s+"(?:[^"\\]|\\.)*"\s*\]$`)
+
+func slugify(s string) string {
+	lower := strings.ToLower(s)
+	replacer := strings.NewReplacer(
+		"á", "a", "é", "e", "í", "i", "ó", "o", "ú", "u", "ü", "u", "ñ", "n",
+	)
+	lower = replacer.Replace(lower)
+	res := strings.Trim(nonSlugRe.ReplaceAllString(lower, "-"), "-")
+	if res == "" {
+		return "estudio"
+	}
+	if len(res) > 50 {
+		res = strings.Trim(res[:50], "-")
+	}
+	return res
+}
+
+var cp1252Extra = [32]rune{
+	0x20AC, 0xFFFD, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
+	0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0xFFFD, 0x017D, 0xFFFD,
+	0xFFFD, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
+	0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0xFFFD, 0x017E, 0x0178,
+}
+
+func normalizePGNBytes(raw []byte) []byte {
+	if len(raw) == 0 {
+		return raw
+	}
+	// Strip UTF-8 BOM
+	raw = bytes.TrimPrefix(raw, []byte{0xEF, 0xBB, 0xBF})
+
+	// Decode UTF-16 LE / BE BOM if present
+	if len(raw) >= 2 && ((raw[0] == 0xFF && raw[1] == 0xFE) || (raw[0] == 0xFE && raw[1] == 0xFF)) {
+		le := raw[0] == 0xFF
+		u16 := make([]uint16, 0, (len(raw)-2)/2)
+		for i := 2; i+1 < len(raw); i += 2 {
+			var code uint16
+			if le {
+				code = uint16(raw[i]) | (uint16(raw[i+1]) << 8)
+			} else {
+				code = (uint16(raw[i]) << 8) | uint16(raw[i+1])
+			}
+			u16 = append(u16, code)
+		}
+		raw = []byte(string(utf16.Decode(u16)))
+	}
+
+	var s string
+	if utf8.Valid(raw) {
+		s = string(raw)
+	} else {
+		// Decode mixed or Windows-1252 / Latin-1 bytes cleanly to UTF-8
+		var sb strings.Builder
+		sb.Grow(len(raw) + 64)
+		for len(raw) > 0 {
+			r, size := utf8.DecodeRune(raw)
+			if r != utf8.RuneError || size > 1 {
+				sb.WriteRune(r)
+				raw = raw[size:]
+				continue
+			}
+			b := raw[0]
+			if b >= 0x80 && b <= 0x9F {
+				sb.WriteRune(cp1252Extra[b-0x80])
+			} else {
+				sb.WriteRune(rune(b))
+			}
+			raw = raw[1:]
+		}
+		s = sb.String()
+	}
+
+	s = strings.TrimPrefix(s, "\ufeff")
+	s = strings.ReplaceAll(s, "\r\n", "\n")
+	s = strings.ReplaceAll(s, "\r", "\n")
+	return []byte(s)
+}
+
+func countPGNGames(pgn []byte) int {
+	pgn = normalizePGNBytes(pgn)
+	lines := strings.Split(string(pgn), "\n")
+	count := 0
+	seenMoves := false
+	hasAnyMoves := false
+	inBrace := false
+
+	for _, rawLine := range lines {
+		line := strings.TrimSpace(strings.TrimPrefix(rawLine, "\ufeff"))
+		isHeader := !inBrace && pgnTagHeaderRe.MatchString(line)
+
+		if isHeader {
+			if seenMoves {
+				count++
+				seenMoves = false
+			}
+		} else if line != "" {
+			seenMoves = true
+			hasAnyMoves = true
+		}
+
+		for i := 0; i < len(rawLine); i++ {
+			ch := rawLine[i]
+			if !inBrace && ch == ';' && !isHeader {
+				break
+			}
+			if ch == '{' {
+				inBrace = true
+			} else if ch == '}' {
+				inBrace = false
+			}
+		}
+	}
+	if seenMoves || (count == 0 && hasAnyMoves) {
+		count++
+	}
+	return count
+}

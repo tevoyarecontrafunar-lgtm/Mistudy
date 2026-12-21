@@ -1,0 +1,350 @@
+## "msgid"s in this file come from POT (.pot) files.
+##
+## Do not add, change, or remove "msgid"s manually here as
+## they're tied to the ones in the corresponding POT file
+## (with the same domain).
+##
+## Use "mix gettext.extract --merge" or "mix gettext.merge"
+## to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: de\n"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:52
+#: lib/listudy_web/templates/pow/registration/new.html.eex:29
+#, elixir-autogen, elixir-format
+msgid "Register"
+msgstr "Registieren"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:55
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Einloggen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:78
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "Ausloggen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:68
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:70
+#, elixir-autogen, elixir-format
+msgid "Toggle Darkmode"
+msgstr "Darkmode"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:76
+#, elixir-autogen, elixir-format
+msgid "User Settings"
+msgstr "Benutzer Einstellungen"
+
+#: lib/listudy/users/user.ex:50
+#, elixir-autogen, elixir-format
+msgid "Only alphanumeric characters allowed"
+msgstr "Nur alphanumerische Zeichen erlaubt"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:16
+#, elixir-autogen, elixir-format
+msgid "Search for Studies"
+msgstr "Suche nach Studien"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:14
+#, elixir-autogen, elixir-format
+msgid "Your Studies"
+msgstr "Deine Studien"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:141
+#, elixir-autogen, elixir-format
+msgid "Error"
+msgstr "Fehler"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:11
+#, elixir-autogen, elixir-format
+msgid "Study"
+msgstr "Studie"
+
+#: lib/listudy_web/templates/post/index.html.eex:6
+#, elixir-autogen, elixir-format
+msgid "Title"
+msgstr "Titel"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:11
+#: lib/listudy_web/templates/post/index.html.eex:1
+#, elixir-autogen, elixir-format
+msgid "Blog"
+msgstr "Blog"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:17
+#, elixir-autogen, elixir-format
+msgid "Create a new Study"
+msgstr "Erstelle eine neue Studie"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:36
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr "E-Mail"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:8
+#: lib/listudy_web/templates/page/imprint.html.eex:1
+#, elixir-autogen, elixir-format
+msgid "Imprint"
+msgstr "Impressum"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:60
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Sprache"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:37
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr "Passwort"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:37
+#, elixir-autogen, elixir-format
+msgid "Please choose a secure password. The password must be at least eight characters long."
+msgstr "Bitte wählen Sie ein sicheres Passwort. Das Passwort muss mindestens acht Zeichen lang sein."
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:5
+#: lib/listudy_web/templates/page/imprint.html.eex:8
+#, elixir-autogen, elixir-format
+msgid "Privacy"
+msgstr "Privatsphäre"
+
+#: lib/listudy_web/templates/page/privacy.html.eex:1
+#: lib/listudy_web/templates/pow/registration/new.html.eex:38
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr "Datenschutzerklärung"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:77
+#, elixir-autogen, elixir-format
+msgid "Profile"
+msgstr "Profil"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:34
+#, elixir-autogen, elixir-format
+msgid "Register to get access to all features."
+msgstr "Registrieren Sie sich, um Zugang zu allen Funktionen zu erhalten."
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:6
+#: lib/listudy_web/templates/page/imprint.html.eex:9
+#: service.html.eex:1
+#: lib/listudy_web/templates/pow/registration/new.html.eex:39
+#, elixir-autogen, elixir-format
+msgid "Terms of Service"
+msgstr "Nutzungsbedingungen"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:36
+#, elixir-autogen, elixir-format
+msgid "The email is used to log in. It doesn't have to be real, as long as you remember it."
+msgstr "Die E-Mail wird zum Einloggen verwendet. Sie muss nicht echt sein, solange du dich daran erinnerst."
+
+#: lib/listudy_web/templates/page/imprint.html.eex:2
+#, elixir-autogen, elixir-format
+msgid "The provider of this website is Arne Vogel."
+msgstr "Der Anbieter dieser Website ist Arne Vogel."
+
+#: lib/listudy_web/controllers/page_controller.ex:28
+#: lib/listudy_web/controllers/page_controller.ex:61
+#: lib/listudy_web/controllers/webmaster_controller.ex:21
+#, elixir-autogen, elixir-format
+msgid "This page does not exist"
+msgstr "Diese Seite existiert nicht"
+
+#: lib/listudy_web/controllers/post_controller.ex:41
+#, elixir-autogen, elixir-format
+msgid "This post does not exist"
+msgstr "Dieser Beitrag existiert nicht"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:35
+#, elixir-autogen, elixir-format
+msgid "Username"
+msgstr "Benutzername"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:35
+#, elixir-autogen, elixir-format
+msgid "You are welcome to use a pseudonym."
+msgstr "Sie können gerne ein Pseudonym verwenden."
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:7
+#: lib/listudy_web/templates/page/copyright.html.eex:1
+#, elixir-autogen, elixir-format
+msgid "Copyright"
+msgstr "Urheberrecht"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:17
+#: lib/listudy_web/templates/layout/_header.html.eex:27
+#, elixir-autogen, elixir-format
+msgid "Blind Tactics"
+msgstr "Blind-Taktiken"
+
+#: lib/listudy_web/templates/pow/registration/edit.html.eex:37
+#, elixir-autogen, elixir-format
+msgid "Close Account"
+msgstr "Konto schließen"
+
+#: lib/listudy_web/templates/post/index.html.eex:7
+#: lib/listudy_web/templates/post/show.html.eex:3
+#, elixir-autogen, elixir-format
+msgid "Created at"
+msgstr "Erstellt von:"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:19
+#, elixir-autogen, elixir-format
+msgid "Daily Puzzle"
+msgstr "Tägliches Puzzle"
+
+#: lib/listudy_web/templates/pow/registration/edit.html.eex:36
+#, elixir-autogen, elixir-format
+msgid "Delete Account"
+msgstr "Löschen"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:16
+#, elixir-autogen, elixir-format
+msgid "Features"
+msgstr "Funktionen"
+
+#: lib/listudy_web/templates/post/index.html.eex:8
+#: lib/listudy_web/templates/post/show.html.eex:5
+#, elixir-autogen, elixir-format
+msgid "Last updated"
+msgstr "Zuletzt verändert"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:20
+#, elixir-autogen, elixir-format
+msgid "Make your own Tactic"
+msgstr "Mach deine eigenen Taktiken"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:24
+#: lib/listudy_web/templates/layout/_header.html.eex:26
+#, elixir-autogen, elixir-format
+msgid "Tactics"
+msgstr "Taktiken"
+
+#: lib/listudy_web/templates/pow/registration/edit.html.eex:37
+#, elixir-autogen, elixir-format
+msgid "This can not be reversed! Are you sure?"
+msgstr "Dies kann nicht rückgängig gemacht werden! Sind Sie sicher?"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:74
+#, elixir-autogen, elixir-format
+msgid "Achievements"
+msgstr "Erfolge"
+
+#: lib/listudy_web/templates/pow/registration/edit.html.eex:32
+#, elixir-autogen, elixir-format
+msgid "Back"
+msgstr "Schwarz"
+
+#: lib/listudy_web/templates/pow/registration/new.html.eex:40
+#, elixir-autogen, elixir-format
+msgid "Before creating your account, please read the %{privacy_policy} and %{tos}. By creating the account, you agree to those terms."
+msgstr "Bevor Sie Ihr Konto erstellen, lesen Sie bitte die Datenschutzrichtlinie und die Nutzungsbedingungen. Mit der Erstellung des Kontos erklären Sie sich mit diesen Bedingungen einverstanden."
+
+#: lib/listudy_web/templates/layout/_header.html.eex:72
+#: lib/listudy_web/templates/layout/_header.html.eex:91
+#, elixir-autogen, elixir-format
+msgid "Board Settings"
+msgstr "Einstellungen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:139
+#, elixir-autogen, elixir-format
+msgid "Capture"
+msgstr "Kapitel"
+
+#: lib/listudy_web/templates/endgame/chapter.html.eex:2
+#: lib/listudy_web/templates/layout/_header.html.eex:36
+#, elixir-autogen, elixir-format
+msgid "Endgames"
+msgstr "Endspiele"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:138
+#, elixir-autogen, elixir-format
+msgid "Move"
+msgstr "Züge"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:131
+#, elixir-autogen, elixir-format
+msgid "Play Sound"
+msgstr "Ton abspielen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:94
+#, elixir-autogen, elixir-format
+msgid "Select a color:"
+msgstr "Farbe auswählen:"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:101
+#, elixir-autogen, elixir-format
+msgid "Select a piece set:"
+msgstr "Wähle ein Figurenstyle:"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:71
+#: lib/listudy_web/templates/layout/_header.html.eex:130
+#, elixir-autogen, elixir-format
+msgid "Sound Settings"
+msgstr "Einstellungen"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:140
+#, elixir-autogen, elixir-format
+msgid "Success"
+msgstr "Erfolg"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:137
+#, elixir-autogen, elixir-format
+msgid "Test Sounds"
+msgstr "Test Ton"
+
+#: lib/listudy_web/templates/layout/_header.html.eex:134
+#, elixir-autogen, elixir-format
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:12
+#, elixir-autogen, elixir-format
+msgid "Webmaster"
+msgstr "Webmaster"
+
+#: lib/listudy_web/pow/messages.ex:9
+#, elixir-autogen, elixir-format
+msgid "The provided login details did not work. Make sure to log in with your email and not your username!"
+msgstr "Die angegebenen Anmeldedaten haben nicht funktioniert. Stellen Sie sicher, dass Sie sich mit Ihrer E-Mail und nicht mit Ihrem Benutzernamen anmelden!"
+
+#: lib/listudy_web/templates/pow/session/new.html.eex:11
+#, elixir-autogen, elixir-format
+msgid "Use your email to log in."
+msgstr "Melden Sie sich mit Ihrer E-Mail an."
+
+#: lib/listudy_web/templates/pow/session/new.html.eex:18
+#, elixir-autogen, elixir-format
+msgid "Your session will be persistent. Only use on your own devices."
+msgstr "Ihre Sitzung bleibt bestehen. Verwenden Sie sie nur auf Ihren eigenen Geräten."
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:10
+#, elixir-autogen, elixir-format
+msgid "Changelog"
+msgstr "Änderungshistorie"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:18
+#: lib/listudy_web/templates/layout/_header.html.eex:28
+#, elixir-autogen, elixir-format
+msgid "Pieceless Tactics"
+msgstr "Figurenlose Taktiken"
+
+#: lib/listudy_web/templates/layout/_footer.html.eex:9
+#, elixir-autogen, elixir-format
+msgid "Thank you!"
+msgstr "Danke!"
+
+#: lib/listudy_web/templates/page/play_stockfish.html.eex:8
+#, elixir-autogen, elixir-format
+msgid "black"
+msgstr "schwarz"
+
+#: lib/listudy_web/templates/page/play_stockfish.html.eex:9
+#, elixir-autogen, elixir-format
+msgid "white"
+msgstr "weiß"

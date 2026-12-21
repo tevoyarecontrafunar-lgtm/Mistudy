@@ -1,0 +1,48 @@
+<div class="with_sidebar">
+  <div id="game_container" class="sidebar_main">
+    <%= render ListudyWeb.ComponentView, "chessground.html" %>
+  </div>
+  <div class="sidebar">
+    <b><%= dgettext("tactics", "Tactic")%> #<%= @tactic.id %></b>
+
+    <%= render ListudyWeb.ComponentView, "infoboxes.html" %>
+    
+    <a href="<%= @next %>">
+      <button id="next" class="hidden continue_button"><%= dgettext("tactics", "Continue") %></button>
+    </a>
+    <details class="hidden" id="solution">
+        <summary>Solution</summary>
+        <%= @tactic.moves %>
+    </details>
+
+    <%= if assigns[:opening] do %>
+      <p><%= dgettext("tactics", "Currently training in the opening:") <> " " <> @opening.name %></p>
+    <% end %>
+    <%= if assigns[:motif] do %>
+      <p><%= dgettext("tactics", "Currently training in the motif:") <> " " <> @motif.name %></p>
+    <% end %>
+    <%= if assigns[:event] do %>
+      <p><%= dgettext("tactics", "Currently playing tactics from the event:") <> " " <> @event.name %></p>
+    <% end %>
+    <%= if assigns[:player] do %>
+      <p><%= dgettext("tactics", "Currently playing tactics by:") <> " " <> @player.name %></p>
+    <% end %>
+
+  </div>
+</div>
+
+<link rel="stylesheet" href="<%= Routes.static_path(@conn, "/css/chessground.css") %>"/>
+<script defer type="text/javascript" src="<%= Routes.static_path(@conn, "/js/tactics.js") %>"></script>
+<form class="hidden">
+  <input type="text" id="fen" value="<%= @tactic.fen %>">
+  <input type="text" id="color" value="<%= @tactic.color %>">
+  <input type="text" id="moves" value="<%= @tactic.moves %>">
+  <input type="text" id="last_move" value="<%= @tactic.last_move %>">
+</form>
+<script <%= raw ListudyWeb.Plugs.CSP.put_nonce(@conn) %>>
+let fen = "<%= @tactic.fen %>";
+let color = "<%= @tactic.color %>";
+let moves = "<%= @tactic.moves %>";
+let last_move = "<%= @tactic.last_move %>";
+<%= render ListudyWeb.TacticView, "translations.html" %>
+</script>

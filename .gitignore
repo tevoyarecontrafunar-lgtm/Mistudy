@@ -1,0 +1,14 @@
+# Datos locales de usuario
+listudy_data/
+
+# Dependencias y artefactos temporales de compilación
+node_modules/
+_build/
+deps/
+.elixir_ls/
+erl_crash.dump
+MnesiaCore.*
+*.tmp
+
+# Ejecutable compilado (se distribuye aparte)
+portable/listudy-portable.exe

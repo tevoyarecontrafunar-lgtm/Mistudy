@@ -1,0 +1,66 @@
+## This file is a PO Template file.
+##
+## "msgid"s here are often extracted from source code.
+## Add new translations manually only if they're dynamic
+## translations that can't be statically extracted.
+##
+## Run "mix gettext.extract" to bring this file up to
+## date. Leave "msgstr"s empty as changing them here as no
+## effect: edit them in PO (.po) files instead.
+msgid ""
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:12
+#, elixir-autogen, elixir-format
+msgid "Copyright holders"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:2
+#, elixir-autogen, elixir-format
+msgid "English version of the Copyright Policy"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:13
+#, elixir-autogen, elixir-format
+msgid "If you believe that someone has uploaded or posted content of yours on Listudy.org without your permission, please contact us at: copyright@listudy.org"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:6
+#, elixir-autogen, elixir-format
+msgid "Introduction"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:4
+#, elixir-autogen, elixir-format
+msgid "Last edited:"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:16
+#, elixir-autogen, elixir-format
+msgid "Listudy can change this policy at its discretion."
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:7
+#, elixir-autogen, elixir-format
+msgid "Listudy respects and recognizes the copyright of third parties. You are only allowed to publish public content on Listudy, for which you have all necessary rights."
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:15
+#, elixir-autogen, elixir-format
+msgid "Other"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:9
+#, elixir-autogen, elixir-format
+msgid "PGN files"
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:2
+#, elixir-autogen, elixir-format
+msgid "Translated copyright policies shall only serve as an informal source of information. Please read the english version for the official version applicable to the site."
+msgstr ""
+
+#: lib/listudy_web/templates/page/copyright.html.eex:10
+#, elixir-autogen, elixir-format
+msgid "You are only allowed to make public studies using PGN files, for which you have all necessary rights to. Do not copy PGN files from other websites for which you do not have the rights. This applies especially, but is not limited to, paid PGN files."
+msgstr ""

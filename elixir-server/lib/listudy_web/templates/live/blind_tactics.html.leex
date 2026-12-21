@@ -1,0 +1,49 @@
+<div class="with_sidebar">
+  <div id="game_container" class="sidebar_main">
+    <%= render ListudyWeb.ComponentView, "chessground.html" %>
+  </div>
+  <div class="sidebar">
+    <h2><%= dgettext "tactics", "Blind Tactic"%> <%= @tactic.id %></h2>
+
+    <%= render ListudyWeb.ComponentView, "infoboxes.html" %>
+    
+    <div>
+      <p><%= dgettext "tactics", "In this position the following moves were played:" %> <b id="moves"></b></p>
+      <p><%= if @tactic.color == "white" do %><%= dgettext "tactics", "White" %><% else %><%= dgettext "tactics", "Black" %><% end %>
+        <%= dgettext "tactics", "to play and win." %>
+      </p>
+    </div>
+
+    <button id="next" class="hidden continue_button" phx-click="next"><%= dgettext "tactics", "Continue" %></button>
+
+    <a class="icon" data-icon="," id="toggle-orientation"><%= dgettext("tactics", "Flip board") %></a><br>
+    <a class="icon" data-icon="-" id="give-up"><%= dgettext("tactics", "Give up") %></a>
+    <div>
+      <hr>
+      <p><%= @tactic.description %></p>
+    </div>
+    <label for="ply_select"><%= dgettext "tactics", "How many plies should be hidden? (Updates next Tactic)" %></label>
+
+    <input type="number" value=4 min=0 id="ply_select">
+
+    <p><a href="<%= Routes.page_path(@socket, :features, @locale, "blind-tactics") %>#help">[Help] How blind tactics work.</a></p>
+  </div>
+</div>
+
+<link rel="stylesheet" href="<%= Routes.static_path(@socket, "/css/chessground.css") %>"/>
+<script defer type="text/javascript" src="<%= Routes.static_path(@socket, "/js/blind_tactics.js") %>"></script>
+<form class="hidden">
+  <input type="text" id="pgn" value="<%= @tactic.pgn %>">
+  <input type="text" id="color" value="<%= @tactic.color %>">
+  <input type="text" id="ply" value="<%= @tactic.ply %>">
+</form>
+<script <%= raw ListudyWeb.Plugs.CSP.put_nonce(@socket) %>>
+let pgn = "<%= @tactic.pgn %>";
+let color = "<%= @tactic.color %>";
+let ply = "<%= @tactic.ply %>";
+
+let i18n = {};
+i18n.success = "<%= dgettext "tactics", "Tactic solved!"%>";
+i18n.wrong_move = "<%= dgettext "tactics", "Wrong Move"%>";
+i18n.right_move = "<%= dgettext "tactics", "Correct move, there are still more moves. They replied with" %> ";
+</script>

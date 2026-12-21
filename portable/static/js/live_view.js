@@ -1,0 +1,1 @@
+(()=>{"use strict";var e=document.querySelector("meta[name='csrf-token']").getAttribute("content"),t=new class{constructor(){}connect(){}enableDebug(){}enableLatencySim(){}}("/live",class{constructor(){}connect(){}channel(){return{join:()=>({receive(){return this}})}}},{params:{_csrf_token:e}});t.connect(),window.liveSocket=t})();
