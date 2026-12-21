@@ -94,14 +94,14 @@ func main() {
 
 	appURL := fmt.Sprintf("http://127.0.0.1:%d/es", actualPort)
 	fmt.Println("================================================================")
-	fmt.Println("  LISTUDY PORTABLE v5.0.2 — EDICION SIN LIMITE DE PARTIDAS (OFFLINE)")
+	fmt.Println("  MISTUDY — Unofficial Offline Fork of Listudy (v5.0.2)")
 	fmt.Println("================================================================")
 	fmt.Printf("  URL Local       : %s\n", appURL)
 	fmt.Printf("  Carpeta de Datos: %s\n", dataDir)
 	fmt.Println("  Funciones v5    : Profundidad + Clave + AltMove + Learn + SRS")
 	fmt.Println("                    Zen + Blitz + Stockfish + Auditor + Backup")
 	fmt.Println("----------------------------------------------------------------")
-	fmt.Println("  Mantén esta ventana abierta mientras entrenas en Listudy.")
+	fmt.Println("  Mantén esta ventana abierta mientras entrenas en Mistudy.")
 	fmt.Println("  Presiona Ctrl+C o cierra esta ventana para detener el servidor.")
 	fmt.Println("================================================================")
 

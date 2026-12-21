@@ -10,5 +10,8 @@ erl_crash.dump
 MnesiaCore.*
 *.tmp
 
-# Ejecutable compilado (se distribuye aparte)
+# Ejecutables y paquetes compilados (distribuir vía GitHub Releases si aplica)
 portable/listudy-portable.exe
+*.apk
+*.exe
+*.zip

@@ -24,7 +24,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{.Title}} — Listudy Portable v5.0.2</title>
+    <title>{{.Title}} — Mistudy (Unofficial Offline Fork of Listudy)</title>
     <link rel="stylesheet" href="/css/app.css?v=5.0.2"/>
     <link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
     <script>
@@ -260,7 +260,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
         <nav role="navigation">
           <div>
             <div class="logo show">
-              <a href="/{{.Locale}}"><span class="logo_name">listudy</span><span class="logo_domain">.local</span></a>
+              <a href="/{{.Locale}}"><span class="logo_name">mistudy</span><span class="logo_domain">.local</span></a>
             </div>
 
             <div class="dropdowns_container">
@@ -622,7 +622,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
           <small>{{index .D "badge_unlimited"}}</small>
         </div>
         <div class="one-third column">
-          <small>Based on <a href="https://github.com/ArneVogel/listudy" target="_blank" rel="noopener">Listudy</a> (AGPL-3.0)</small>
+          <small>Unofficial fork of <a href="https://github.com/ArneVogel/listudy" target="_blank" rel="noopener">Listudy</a> (AGPL-3.0) • <a href="https://stockfishchess.org/" target="_blank" rel="noopener">Stockfish</a> (GPL-3.0)</small>
         </div>
       </div>
     </div>

@@ -1,8 +1,8 @@
-# ♟️ Listudy Unlimited & Portable (Edición Sin Límites — v5.0.2)
+# ♟️ Mistudy — Unofficial Offline Fork of Listudy
 
-Versión completa, **100 % local y offline** (cero dependencias en la nube) y **sin límite de partidas ni tamaño de PGN**, basada en [ArneVogel/listudy](https://github.com/ArneVogel/listudy). Incluye el servidor portable en **Go** (compila `listudy-portable.exe` para Windows sin dependencias) y el código fuente del frontend **JavaScript/Webpack** + servidor **Elixir/Phoenix/Docker**.
+**Mistudy** is an unofficial, **100 % local and offline** fork of [ArneVogel/listudy](https://github.com/ArneVogel/listudy) with **no game count or PGN size limits**. It includes a portable **Go** server (compiles to a standalone executable with no external dependencies) alongside the **JavaScript/Webpack** frontend source and the **Elixir/Phoenix/Docker** server.
 
-> El ejecutable portable ya compilado se distribuye por separado en `listudy-portable-windows.zip` (< 20 MB) para mantener este repositorio ligero en GitHub.
+> Compiled binaries (`.exe`, `.apk`, `.zip`) are not stored in this repository. Build from source using the instructions below (or use GitHub Releases if published).
 
 ---
 
@@ -18,7 +18,7 @@ Versión completa, **100 % local y offline** (cero dependencias en la nube) y **
 
 ### v5.0.2 — Compatibilidad universal de PGN
 - Parser de dos etapas (698 capítulos en < 1 s, validación perezosa por capítulo).
-- Chessable/ChessBase/Informant, SAN en español, jugadas nulas `--`, capítulos solo de notas, BOM/Latin-1/CRLF y reparación de FEN corruptos.
+- Compatible con PGN exportados desde plataformas y editores estándar (incluyendo notación Informant, SAN en español, jugadas nulas `--`, capítulos solo de notas, BOM/Latin-1/CRLF y reparación de FEN corruptos).
 
 ### v5 — Cierre del Proyecto
 1. **Depth Trainer y `🔑 Solo jugadas clave` (`K`)**: selector de profundidad máxima por estudio (`Completa | 6 | 8 | 10 | 12 | 16 jug.`) y modo que omite jugadas rutinarias deteniéndose solo en `!`, `!!`, `!?` (`$1`, `$3`, `$5`) o jugadas con comentarios/flechas.
@@ -26,7 +26,7 @@ Versión completa, **100 % local y offline** (cero dependencias en la nube) y **
 3. **Modo *Learn* por tramos (`L`) + Ritmo SRS + Pausar capítulos + Meta diaria**: entrenamiento acumulativo de 4 en 4 jugadas (demostración + prueba sin pistas), multiplicador de intervalos SRS (`×1.5`, `×1.0`, `×0.5`), `⏸ Pausar` capítulos y barra de meta diaria configurable.
 4. **Veredicto Stockfish local en el Auditor (`/es/audit`)**: clasifica desviaciones con `stockfish.wasm` offline (`🔴 Error grave > 1.0`, `🟠 Imprecisión`, `🟢 Alternativa jugable`).
 5. **Backup y Restauración completa `.zip` en 1 clic**: `GET /api/backup/export` y `POST /api/backup/restore` (combinar o reemplazar sin reiniciar).
-6. **Personalización total offline**: tableros *Chess.com* + *Cristal / Glass*, piezas *Alpha*, *Neo*, *Clásico Chess.com* y *Cristal / Glass*, mezclador individual de sonidos (4 eventos) y descarga directa **`⬇ Descargar PGN`**.
+6. **Personalización total offline**: tableros *Verde torneo*, *Madera / Nogal*, *Azul clásico*, *Pizarra gris*, *Clásico marrón* y *Cristal / Glass*; piezas *Cburnett*, *Merida*, *Alpha*, *Neo*, *Clásico* y *Cristal / Glass*; mezclador individual de sonidos (4 eventos) y descarga directa **`⬇ Descargar PGN`**.
 7. **Tres mejoras UX**: **Modo Zen (`Z`)** centrado, selector **Blitz Trainer** con barra visual bajo el tablero y timeout no bloqueante, y mini-barra rápida (`📋 FEN`, girar `F`, pista `H`, reiniciar `R`, buscador `/`, ayuda `?`).
 
 ---
@@ -44,10 +44,17 @@ cp -rf ../priv/static/images/* ../../portable/static/images/
 
 # 2. Compilar ejecutable portable de Windows (Go 1.22+)
 cd ../../portable
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -o listudy-portable.exe .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -o mistudy-portable.exe .
 ```
 
 ---
 
-## 📄 Licencia
-**AGPL-3.0**, igual que [ArneVogel/listudy](https://github.com/ArneVogel/listudy). Datos ECO de [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
+## 📄 Licencia y Atribuciones
+Este proyecto es un **fork no oficial** de Listudy y se distribuye bajo la licencia **AGPL-3.0** (ver [LICENSE](LICENSE)).
+
+- **Listudy** — [ArneVogel/listudy](https://github.com/ArneVogel/listudy) (AGPL-3.0)
+- **Stockfish / `stockfish.wasm`** — [stockfishchess.org](https://stockfishchess.org/) (GPL-3.0)
+- **Datos de aperturas ECO** — [lichess-org/chess-openings](https://github.com/lichess-org/chess-openings) (CC0)
+- **Sets de piezas, fuentes y sonidos** heredados de Listudy / Lichess (incluyendo `cburnett`, `merida`, `alpha` y otros activos open source bajo sus respectivas licencias).
+
+*Aviso: Mistudy es un proyecto independiente y no está afiliado, respaldado ni patrocinado por Arne Vogel, Listudy, Lichess ni ninguna otra plataforma comercial.*
