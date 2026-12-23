@@ -116,6 +116,7 @@
           <option value="pixel">pixel</option>
           <option value="shapes">shapes</option>
           <option value="letter">letter</option>
+          <option value="glass_3d">glass_3d</option>
         </select>
       </div>
       <div class="one-half column">

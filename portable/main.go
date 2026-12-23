@@ -94,7 +94,7 @@ func main() {
 
 	appURL := fmt.Sprintf("http://127.0.0.1:%d/es", actualPort)
 	fmt.Println("================================================================")
-	fmt.Println("  LISTUDY PORTABLE v5.0.2 — EDICION SIN LIMITE DE PARTIDAS (OFFLINE)")
+	fmt.Println("  LISTUDY PORTABLE v5.0.3 — EDICION SIN LIMITE DE PARTIDAS (OFFLINE)")
 	fmt.Println("================================================================")
 	fmt.Printf("  URL Local       : %s\n", appURL)
 	fmt.Printf("  Carpeta de Datos: %s\n", dataDir)

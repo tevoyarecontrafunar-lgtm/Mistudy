@@ -24,9 +24,9 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{.Title}} — Listudy Portable v5.0.2</title>
-    <link rel="stylesheet" href="/css/app.css?v=5.0.2"/>
-    <link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
+    <title>{{.Title}} — Listudy Portable v5.0.3</title>
+    <link rel="stylesheet" href="/css/app.css?v=5.0.3"/>
+    <link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
     <script>
       window.LISTUDY_PORTABLE = true;
       window.LISTUDY_LOCALE = "{{.Locale}}";
@@ -105,7 +105,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
         };
 
         const ALL_BOARDS = ["blue", "brown", "green", "ic", "tournament_green", "slate_board", "walnut", "glass_board"];
-        const ALL_PIECES = ["cburnett", "merida", "chessnut", "pirouetti", "pixel", "shapes", "letter", "alpha", "neo", "classic_cc", "glass"];
+        const ALL_PIECES = ["cburnett", "merida", "chessnut", "pirouetti", "pixel", "shapes", "letter", "alpha", "neo", "classic_cc", "glass", "glass_3d"];
 
         window.applyBoardAndPieces = function(boardTheme, pieceSet) {
           const root = document.documentElement;
@@ -127,7 +127,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
         );
       })();
     </script>
-    <script defer type="text/javascript" src="/js/app.js?v=5.0.2"></script>
+    <script defer type="text/javascript" src="/js/app.js?v=5.0.3"></script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -467,6 +467,10 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <span class="piece_mini_pair glass_piece_bg"><img src="/images/pieces/glass/wN.svg" alt="wN"><img src="/images/pieces/glass/bN.svg" alt="bN"></span>
               <span>{{index .D "piece_glass"}}</span>
             </button>
+            <button type="button" class="piece_preset_card" data-piece-choice="glass_3d">
+              <span class="piece_mini_pair" style="background:linear-gradient(135deg,#252d38,#5c6877)"><img src="/images/pieces/glass_3d/wN.png" alt="wN"><img src="/images/pieces/glass_3d/bN.png" alt="bN"></span>
+              <span>{{index .D "piece_glass_3d"}}</span>
+            </button>
           </div>
 
           <hr style="margin: 1.1em 0;">
@@ -570,6 +574,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <option value="neo">neo</option>
               <option value="classic_cc">classic_cc</option>
               <option value="glass">glass</option>
+              <option value="glass_3d">glass_3d</option>
               <option value="chessnut">chessnut</option>
               <option value="pirouetti">pirouetti</option>
               <option value="pixel">pixel</option>
@@ -1409,7 +1414,7 @@ var studyShowTmpl = template.Must(template.New("study_show").Parse(`
 </div>
 {{end}}
 
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
+<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
 <script>
   function clean_pgn(pgn) {
     pgn = String(pgn || "");
@@ -1535,7 +1540,7 @@ var studyShowTmpl = template.Must(template.New("study_show").Parse(`
   i18n.daily_goal_done = {{index .D "daily_goal_done"}};
   i18n.info_notes_only_chapter = {{index .D "info_notes_only_chapter"}};
 </script>
-<script defer type="text/javascript" src="/js/study.js?v=5.0.2"></script>
+<script defer type="text/javascript" src="/js/study.js?v=5.0.3"></script>
 
 <div id="progress_modal" class="modal">
   <div class="modal-content modal_flex_card" style="max-width: 700px;">
@@ -1766,8 +1771,8 @@ var endgameGameTmpl = template.Must(template.New("endgame_game").Parse(`
     error: {{index .D "endgame_try_again"}}
   };
 </script>
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
-<script defer type="text/javascript" src="/js/endgames.js?v=5.0.2"></script>
+<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
+<script defer type="text/javascript" src="/js/endgames.js?v=5.0.3"></script>
 `))
 
 var playStockfishTmpl = template.Must(template.New("play_stockfish").Parse(`
@@ -1799,8 +1804,8 @@ var playStockfishTmpl = template.Must(template.New("play_stockfish").Parse(`
   </div>
 </div>
 <script src="/stockfish/stockfish.js"></script>
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
-<script defer type="text/javascript" src="/js/play_stockfish.js?v=5.0.2"></script>
+<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
+<script defer type="text/javascript" src="/js/play_stockfish.js?v=5.0.3"></script>
 <p style="margin-top:1.5em;">{{index .D "stockfish_desc"}}</p>
 `))
 
@@ -1835,7 +1840,7 @@ var customTacticTmpl = template.Must(template.New("custom_tactic").Parse(`
   </div>
 </div>
 
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.2"/>
+<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
 <form class="hidden">
   <input type="text" id="fen" value="">
   <input type="text" id="color" value="">
@@ -1888,7 +1893,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<script defer type="text/javascript" src="/js/tactics.js?v=5.0.2"></script>
+<script defer type="text/javascript" src="/js/tactics.js?v=5.0.3"></script>
 <hr>
 <div>
   <h2>{{index .D "make_own_tactic"}}</h2>

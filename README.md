@@ -1,4 +1,4 @@
-# ♟️ Listudy Unlimited & Portable (Edición Sin Límites — v5.0.2)
+# ♟️ Listudy Unlimited & Portable (Edición Sin Límites — v5.0.3)
 
 Versión completa, **100 % local y offline** (cero dependencias en la nube) y **sin límite de partidas ni tamaño de PGN**, basada en [ArneVogel/listudy](https://github.com/ArneVogel/listudy). Incluye el servidor portable en **Go** (compila `listudy-portable.exe` para Windows sin dependencias) y el código fuente del frontend **JavaScript/Webpack** + servidor **Elixir/Phoenix/Docker**.
 
@@ -15,6 +15,9 @@ Versión completa, **100 % local y offline** (cero dependencias en la nube) y **
 
 ### v4 — Táctica, Ciegas, Blitz, Auditor y Estadísticas
 - **🧩 Importar Táctica desde PGN (`[FEN "..."]`)**, **🙈 Modo a Ciegas** (+ `👁 Espiar 1.5s` y SAN español/inglés), **⏱ Temporizador Blitz** configurable, **⚔️ Seguir vs Stockfish** (con selector de Elo), **🔍 Auditor de Repertorio** (`/es/audit`), **🎨 Editor visual de notas y flechas** (`[%cal]`, `[%csl]`, `{...}`), **📊 Estadísticas & Top 10 más falladas** (`/es/stats`), **🎨 Temas visuales + color libre**, `🎲 Repasar al azar` y `🎯 Repasar selección`.
+
+### v5.0.3 — Set de piezas Glass 3D
+- Nuevo set de piezas offline **Glass 3D** (`glass_3d`, PNG `300×300`) añadido al selector visual de estilos y a los ajustes de tablero (PC y Android APK).
 
 ### v5.0.2 — Compatibilidad universal de PGN
 - Parser de dos etapas (698 capítulos en < 1 s, validación perezosa por capítulo).

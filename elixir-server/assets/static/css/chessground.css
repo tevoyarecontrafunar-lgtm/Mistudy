@@ -401,3 +401,16 @@ piece.fading {
 .glass piece.queen.black  { background-image: url('/images/pieces/glass/bQ.svg'); }
 .glass piece.king.black   { background-image: url('/images/pieces/glass/bK.svg'); }
 
+.glass_3d piece.pawn.white   { background-image: url('/images/pieces/glass_3d/wP.png'); }
+.glass_3d piece.knight.white { background-image: url('/images/pieces/glass_3d/wN.png'); }
+.glass_3d piece.bishop.white { background-image: url('/images/pieces/glass_3d/wB.png'); }
+.glass_3d piece.rook.white   { background-image: url('/images/pieces/glass_3d/wR.png'); }
+.glass_3d piece.queen.white  { background-image: url('/images/pieces/glass_3d/wQ.png'); }
+.glass_3d piece.king.white   { background-image: url('/images/pieces/glass_3d/wK.png'); }
+.glass_3d piece.pawn.black   { background-image: url('/images/pieces/glass_3d/bP.png'); }
+.glass_3d piece.knight.black { background-image: url('/images/pieces/glass_3d/bN.png'); }
+.glass_3d piece.bishop.black { background-image: url('/images/pieces/glass_3d/bB.png'); }
+.glass_3d piece.rook.black   { background-image: url('/images/pieces/glass_3d/bR.png'); }
+.glass_3d piece.queen.black  { background-image: url('/images/pieces/glass_3d/bQ.png'); }
+.glass_3d piece.king.black   { background-image: url('/images/pieces/glass_3d/bK.png'); }
+

@@ -1,5 +1,5 @@
 ========================================================================
-  LISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE DE PARTIDAS (v5.0.2)
+  LISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE DE PARTIDAS (v5.0.3)
 ========================================================================
 
 USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
@@ -12,6 +12,11 @@ USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
      http://127.0.0.1:4000/es
 4. Todos tus estudios, archivos PGN, estadísticas y progreso se guardan
    localmente en la carpeta "listudy_data".
+
+NOVEDADES EN LA VERSION v5.0.3:
+- Nuevo set de piezas offline "Glass 3D" (PNG 300x300 de Chess.com),
+  disponible en el selector visual de estilos de piezas y en los
+  ajustes del tablero.
 
 NOVEDADES EN LA VERSION v5.0.2 (COMPATIBILIDAD UNIVERSAL DE PGN):
 - Lector de PGN de dos etapas: importa en menos de 1 segundo cursos de
