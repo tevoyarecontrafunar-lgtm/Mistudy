@@ -8,14 +8,18 @@ import (
 )
 
 type LayoutData struct {
-	Locale      string
-	AltLocale   string
-	CurrentPath string
-	Title       string
-	FlashInfo   string
-	FlashError  string
-	D           Dict
-	Body        template.HTML
+	Locale          string
+	AltLocale       string
+	CurrentPath     string
+	Title           string
+	FlashInfo       string
+	FlashError      string
+	D               Dict
+	Body            template.HTML
+	V55Boards       []V55Asset
+	V55Pieces       []V55Asset
+	V55BoardIDsJSON template.JS
+	V55PieceIDsJSON template.JS
 }
 
 var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
@@ -24,9 +28,10 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>{{.Title}} — Listudy Portable v5.0.3</title>
-    <link rel="stylesheet" href="/css/app.css?v=5.0.3"/>
-    <link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
+    <title>{{.Title}} — Listudy Portable v5.5</title>
+    <link rel="stylesheet" href="/css/app.css?v=5.5.0"/>
+    <link rel="stylesheet" href="/css/chessground.css?v=5.5.0"/>
+    <link rel="stylesheet" href="/css/themes_v55.css?v=5.5.0"/>
     <script>
       window.LISTUDY_PORTABLE = true;
       window.LISTUDY_LOCALE = "{{.Locale}}";
@@ -104,8 +109,8 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
           }
         };
 
-        const ALL_BOARDS = ["blue", "brown", "green", "ic", "tournament_green", "slate_board", "walnut", "glass_board"];
-        const ALL_PIECES = ["cburnett", "merida", "chessnut", "pirouetti", "pixel", "shapes", "letter", "alpha", "neo", "classic_cc", "glass", "glass_3d"];
+        const ALL_BOARDS = ["blue", "brown", "green", "ic", "tournament_green", "slate_board", "walnut", "glass_board"].concat({{.V55BoardIDsJSON}});
+        const ALL_PIECES = ["cburnett", "merida", "chessnut", "pirouetti", "pixel", "shapes", "letter", "alpha", "neo", "classic_cc", "glass", "glass_3d"].concat({{.V55PieceIDsJSON}});
 
         window.applyBoardAndPieces = function(boardTheme, pieceSet) {
           const root = document.documentElement;
@@ -127,7 +132,7 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
         );
       })();
     </script>
-    <script defer type="text/javascript" src="/js/app.js?v=5.0.3"></script>
+    <script defer type="text/javascript" src="/js/app.js?v=5.5.0"></script>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -439,6 +444,19 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <span>{{index .D "board_glass"}}</span>
             </button>
           </div>
+          <label for="v55_boards_filter" style="margin-top:0.8em;">{{index .D "v55_boards_section"}}</label>
+          <input type="text" id="v55_boards_filter" class="v55_filter_input" placeholder="{{index .D "v55_boards_filter_ph"}}" autocomplete="off">
+          <div class="v55_gallery_box">
+            <div class="board_presets_grid" id="v55_board_theme_grid">
+              {{$loc := .Locale}}
+              {{range .V55Boards}}
+              <button type="button" class="board_preset_card" data-board-choice="{{.ID}}" data-filter-text="{{.ID}} {{.LabelES}} {{.LabelEN}}">
+                <img class="board_thumb_img" src="{{.Preview}}" alt="{{.LabelEN}}" loading="lazy">
+                <span>{{if eq $loc "en"}}{{.LabelEN}}{{else}}{{.LabelES}}{{end}}</span>
+              </button>
+              {{end}}
+            </div>
+          </div>
 
           <hr style="margin: 1.1em 0;">
           <label>{{index .D "piece_style_section"}}</label>
@@ -468,9 +486,22 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <span>{{index .D "piece_glass"}}</span>
             </button>
             <button type="button" class="piece_preset_card" data-piece-choice="glass_3d">
-              <span class="piece_mini_pair" style="background:linear-gradient(135deg,#252d38,#5c6877)"><img src="/images/pieces/glass_3d/wN.png" alt="wN"><img src="/images/pieces/glass_3d/bN.png" alt="bN"></span>
+              <span class="piece_mini_pair glass_3d_piece_bg"><img src="/images/pieces/glass_3d/wN.png" alt="wN"><img src="/images/pieces/glass_3d/bN.png" alt="bN"></span>
               <span>{{index .D "piece_glass_3d"}}</span>
             </button>
+          </div>
+          <label for="v55_pieces_filter" style="margin-top:0.8em;">{{index .D "v55_pieces_section"}}</label>
+          <input type="text" id="v55_pieces_filter" class="v55_filter_input" placeholder="{{index .D "v55_pieces_filter_ph"}}" autocomplete="off">
+          <div class="v55_gallery_box">
+            <div class="piece_presets_grid" id="v55_piece_style_grid">
+              {{$loc := .Locale}}
+              {{range .V55Pieces}}
+              <button type="button" class="piece_preset_card" data-piece-choice="{{.ID}}" data-filter-text="{{.ID}} {{.LabelES}} {{.LabelEN}}">
+                <span class="piece_mini_pair v55_piece_bg"><img src="{{.Preview}}" alt="wN" loading="lazy"><img src="{{.Preview2}}" alt="bN" loading="lazy"></span>
+                <span>{{if eq $loc "en"}}{{.LabelEN}}{{else}}{{.LabelES}}{{end}}</span>
+              </button>
+              {{end}}
+            </div>
           </div>
 
           <hr style="margin: 1.1em 0;">
@@ -565,6 +596,10 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <option value="glass_board">{{index .D "board_glass"}}</option>
               <option value="green">Green</option>
               <option value="ic">IC</option>
+              <optgroup label="Mistudy v5.5 (Assets.rar)">
+                {{$loc := .Locale}}
+                {{range .V55Boards}}<option value="{{.ID}}">{{if eq $loc "en"}}{{.LabelEN}}{{else}}{{.LabelES}}{{end}}</option>{{end}}
+              </optgroup>
             </select>
             <label for="chessboard_pieces">{{index .D "select_pieces"}}</label>
             <select name="chessboard_pieces" id="chessboard_pieces">
@@ -580,6 +615,10 @@ var layoutTmpl = template.Must(template.New("layout").Parse(`<!DOCTYPE html>
               <option value="pixel">pixel</option>
               <option value="shapes">shapes</option>
               <option value="letter">letter</option>
+              <optgroup label="Mistudy v5.5 (Assets.rar)">
+                {{$loc := .Locale}}
+                {{range .V55Pieces}}<option value="{{.ID}}">{{if eq $loc "en"}}{{.LabelEN}}{{else}}{{.LabelES}}{{end}}</option>{{end}}
+              </optgroup>
             </select>
           </div>
           <div class="one-half column">
@@ -1414,7 +1453,7 @@ var studyShowTmpl = template.Must(template.New("study_show").Parse(`
 </div>
 {{end}}
 
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
+<link rel="stylesheet" href="/css/chessground.css?v=5.5.0"/>
 <script>
   function clean_pgn(pgn) {
     pgn = String(pgn || "");
@@ -1540,7 +1579,7 @@ var studyShowTmpl = template.Must(template.New("study_show").Parse(`
   i18n.daily_goal_done = {{index .D "daily_goal_done"}};
   i18n.info_notes_only_chapter = {{index .D "info_notes_only_chapter"}};
 </script>
-<script defer type="text/javascript" src="/js/study.js?v=5.0.3"></script>
+<script defer type="text/javascript" src="/js/study.js?v=5.5.0"></script>
 
 <div id="progress_modal" class="modal">
   <div class="modal-content modal_flex_card" style="max-width: 700px;">
@@ -1771,8 +1810,8 @@ var endgameGameTmpl = template.Must(template.New("endgame_game").Parse(`
     error: {{index .D "endgame_try_again"}}
   };
 </script>
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
-<script defer type="text/javascript" src="/js/endgames.js?v=5.0.3"></script>
+<link rel="stylesheet" href="/css/chessground.css?v=5.5.0"/>
+<script defer type="text/javascript" src="/js/endgames.js?v=5.5.0"></script>
 `))
 
 var playStockfishTmpl = template.Must(template.New("play_stockfish").Parse(`
@@ -1804,8 +1843,8 @@ var playStockfishTmpl = template.Must(template.New("play_stockfish").Parse(`
   </div>
 </div>
 <script src="/stockfish/stockfish.js"></script>
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
-<script defer type="text/javascript" src="/js/play_stockfish.js?v=5.0.3"></script>
+<link rel="stylesheet" href="/css/chessground.css?v=5.5.0"/>
+<script defer type="text/javascript" src="/js/play_stockfish.js?v=5.5.0"></script>
 <p style="margin-top:1.5em;">{{index .D "stockfish_desc"}}</p>
 `))
 
@@ -1840,7 +1879,7 @@ var customTacticTmpl = template.Must(template.New("custom_tactic").Parse(`
   </div>
 </div>
 
-<link rel="stylesheet" href="/css/chessground.css?v=5.0.3"/>
+<link rel="stylesheet" href="/css/chessground.css?v=5.5.0"/>
 <form class="hidden">
   <input type="text" id="fen" value="">
   <input type="text" id="color" value="">
@@ -1893,7 +1932,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
-<script defer type="text/javascript" src="/js/tactics.js?v=5.0.3"></script>
+<script defer type="text/javascript" src="/js/tactics.js?v=5.5.0"></script>
 <hr>
 <div>
   <h2>{{index .D "make_own_tactic"}}</h2>
@@ -1929,14 +1968,18 @@ func renderPage(w http.ResponseWriter, r *http.Request, locale, title string, bo
 	flashInfo, flashErr := popFlash(w, r)
 
 	data := LayoutData{
-		Locale:      loc,
-		AltLocale:   alt,
-		CurrentPath: subPath,
-		Title:       title,
-		FlashInfo:   flashInfo,
-		FlashError:  flashErr,
-		D:           getDict(loc),
-		Body:        bodyHTML,
+		Locale:          loc,
+		AltLocale:       alt,
+		CurrentPath:     subPath,
+		Title:           title,
+		FlashInfo:       flashInfo,
+		FlashError:      flashErr,
+		D:               getDict(loc),
+		Body:            bodyHTML,
+		V55Boards:       V55Boards,
+		V55Pieces:       V55Pieces,
+		V55BoardIDsJSON: V55BoardIDsJSON,
+		V55PieceIDsJSON: V55PieceIDsJSON,
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")

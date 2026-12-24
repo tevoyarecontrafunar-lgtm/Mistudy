@@ -1,8 +1,8 @@
 package main
 
 import (
+	"archive/zip"
 	"bytes"
-	"embed"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -22,13 +22,11 @@ import (
 	"time"
 )
 
-//go:embed all:static
-var embeddedStatic embed.FS
-
 func init() {
 	_ = mime.AddExtensionType(".wasm", "application/wasm")
 	_ = mime.AddExtensionType(".woff2", "font/woff2")
 	_ = mime.AddExtensionType(".svg", "image/svg+xml")
+	_ = mime.AddExtensionType(".webp", "image/webp")
 	_ = mime.AddExtensionType(".mp3", "audio/mpeg")
 	_ = mime.AddExtensionType(".pgn", "application/x-chess-pgn")
 }
@@ -43,6 +41,8 @@ func main() {
 	portFlag := flag.Int("port", 4000, "Puerto local HTTP (ej. 4000)")
 	noBrowser := flag.Bool("no-browser", false, "No abrir el navegador automáticamente al iniciar")
 	dataDirFlag := flag.String("data-dir", "", "Carpeta donde guardar estudios y progreso (por defecto: ./listudy_data junto al ejecutable)")
+	staticZipFlag := flag.String("static-zip", "", "Ruta a APK/ZIP que contenga assets/static/ (modo external_static)")
+	staticDirFlag := flag.String("static-dir", "", "Ruta a carpeta static/ externa")
 	flag.Parse()
 
 	dataDir := *dataDirFlag
@@ -66,10 +66,28 @@ func main() {
 	}
 	statsStore := NewStatsStore(dataDir)
 
-	subStatic, err := fs.Sub(embeddedStatic, "static")
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error cargando recursos estáticos embebidos: %v\n", err)
-		os.Exit(1)
+	var subStatic fs.FS
+	switch {
+	case *staticDirFlag != "":
+		subStatic = os.DirFS(*staticDirFlag)
+	case *staticZipFlag != "":
+		zr, err := zip.OpenReader(*staticZipFlag)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error abriendo static-zip (%s): %v\n", *staticZipFlag, err)
+			os.Exit(1)
+		}
+		defer zr.Close()
+		subStatic, err = fs.Sub(&zr.Reader, "assets/static")
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error leyendo assets/static en static-zip (%s): %v\n", *staticZipFlag, err)
+			os.Exit(1)
+		}
+	default:
+		subStatic, err = getEmbeddedStatic()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "Error cargando recursos estáticos embebidos: %v\n", err)
+			os.Exit(1)
+		}
 	}
 
 	if err := LoadECO(subStatic); err != nil {
@@ -94,11 +112,12 @@ func main() {
 
 	appURL := fmt.Sprintf("http://127.0.0.1:%d/es", actualPort)
 	fmt.Println("================================================================")
-	fmt.Println("  LISTUDY PORTABLE v5.0.3 — EDICION SIN LIMITE DE PARTIDAS (OFFLINE)")
+	fmt.Println("  LISTUDY / MISTUDY PORTABLE v5.5 — EDICION SIN LIMITE (OFFLINE)")
 	fmt.Println("================================================================")
 	fmt.Printf("  URL Local       : %s\n", appURL)
 	fmt.Printf("  Carpeta de Datos: %s\n", dataDir)
-	fmt.Println("  Funciones v5    : Profundidad + Clave + AltMove + Learn + SRS")
+	fmt.Println("  Funciones v5.5  : 29 Tableros + 40 Sets de Piezas (Assets.rar)")
+	fmt.Println("                    Profundidad + Clave + AltMove + Learn + SRS")
 	fmt.Println("                    Zen + Blitz + Stockfish + Auditor + Backup")
 	fmt.Println("----------------------------------------------------------------")
 	fmt.Println("  Mantén esta ventana abierta mientras entrenas en Listudy.")

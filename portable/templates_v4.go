@@ -184,5 +184,5 @@ var auditPageTmpl = template.Must(template.New("audit_page").Parse(`
   <div id="audit_deviations_list" class="top_failed_list"></div>
 </div>
 
-<script defer type="text/javascript" src="/js/audit.js?v=5.0.3"></script>
+<script defer type="text/javascript" src="/js/audit.js?v=5.5.0"></script>
 `))

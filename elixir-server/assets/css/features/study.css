@@ -1415,6 +1415,11 @@ kbd.key_badge {
     background: linear-gradient(135deg, #2d4a64, #5c83a3);
 }
 
+.piece_mini_pair.glass_3d_piece_bg {
+    background: linear-gradient(90deg, #677183 0%, #677183 50%, #272e3a 50%, #272e3a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
 .piece_mini_pair img {
     width: 20px;
     height: 20px;
@@ -1730,4 +1735,45 @@ body.zen_mode_active .study_chapter_toolbar {
         justify-content: center;
     }
 }
+
+/* v5.5 Mistudy Assets Gallery */
+.v55_filter_input {
+    width: 100%;
+    max-width: 380px;
+    margin: 6px 0 8px 0 !important;
+    padding: 6px 10px !important;
+    font-size: 1.25rem;
+    border-radius: 5px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--bg-color);
+    color: var(--font-color);
+}
+
+.v55_gallery_box {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 6px;
+    background-color: var(--bg-color);
+}
+
+.board_thumb_img {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    object-fit: cover;
+    border: 1px solid rgba(128, 128, 128, 0.45);
+    flex-shrink: 0;
+    display: block;
+}
+
+.piece_mini_pair.v55_piece_bg {
+    background: linear-gradient(90deg, #9aa5b1 0%, #9aa5b1 50%, #4b5563 50%, #4b5563 100%);
+}
+
+.piece_mini_pair img {
+    object-fit: contain;
+}
+
 

@@ -401,6 +401,7 @@ piece.fading {
 .glass piece.queen.black  { background-image: url('/images/pieces/glass/bQ.svg'); }
 .glass piece.king.black   { background-image: url('/images/pieces/glass/bK.svg'); }
 
+/* v5.0.3 Piece Set: Glass 3D / Cristal 3D (user chess_pieces_glass.zip PNGs) */
 .glass_3d piece.pawn.white   { background-image: url('/images/pieces/glass_3d/wP.png'); }
 .glass_3d piece.knight.white { background-image: url('/images/pieces/glass_3d/wN.png'); }
 .glass_3d piece.bishop.white { background-image: url('/images/pieces/glass_3d/wB.png'); }

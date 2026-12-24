@@ -1,36 +1,27 @@
-# ♟️ Listudy Unlimited & Portable (Edición Sin Límites — v5.0.3)
+# ♟️ Listudy / Mistudy Unlimited & Portable (Edición Sin Límites — v5.5)
 
-Versión completa, **100 % local y offline** (cero dependencias en la nube) y **sin límite de partidas ni tamaño de PGN**, basada en [ArneVogel/listudy](https://github.com/ArneVogel/listudy). Incluye el servidor portable en **Go** (compila `listudy-portable.exe` para Windows sin dependencias) y el código fuente del frontend **JavaScript/Webpack** + servidor **Elixir/Phoenix/Docker**.
+Versión completa, **100 % local y offline** (cero dependencias en la nube) y **sin límite de partidas ni tamaño de PGN**, basada en [ArneVogel/listudy](https://github.com/ArneVogel/listudy). Incluye el servidor portable en **Go** (compila `listudy-portable.exe` para Windows sin dependencias y el `.so` para Android con `-tags external_static`) y el código fuente del frontend **JavaScript/Webpack** + servidor **Elixir/Phoenix/Docker**.
 
-> El ejecutable portable ya compilado se distribuye por separado en `listudy-portable-windows.zip` (< 20 MB) para mantener este repositorio ligero en GitHub.
+> El ejecutable portable ya compilado se distribuye por separado en `listudy-portable-windows-v5.5.zip` (< 20 MB) para mantener este repositorio ligero en GitHub.
 
 ---
 
-## ✨ Funciones Completas (v1–v5)
+## ✨ Funciones Completas (v1–v5.5)
 
-### v1–v3 — Base Sin Límites & Suite de Estudio
-- Sin límite de 50 KB por PGN ni de número de capítulos (`listudy_data/progress/` + IndexedDB).
-- Buscador instantáneo de capítulos con `◀` / `▶`, `🎲 Posición aleatoria`, `✏️ Editar PGN de la variante`, `Repetir desde el error` (+ automático).
-- `▶ Reproducir línea`, **Árbol ECO completo `A00`–`E99`** (500 códigos / 3.865 variantes offline), `✂️ Separar en capítulos`, `🔥 Repasar débiles` (SRS con calendario), Stockfish en vivo y árbol visual de jugadas.
+### v5.5 — Colección completa de Assets (Mistudy `Assets.rar`)
+- **29 tableros nuevos** (WebP 640 px) y **40 sets de piezas nuevos** (WebP nativos, incluidos *3D Staunton*, *3D Plastic*, *3D ChessKid*, *Real 3D*, *Gothic*, *Wood*, *Marble*, *Metal*, *Neon*, *Space*, *Ocean*, *Tigers*, *Vintage*, etc.) — **509 archivos WebP (~1.69 MB total)**, 100 % offline. *(Se omite `overlay.png` por ser una capa semitransparente alfa 128–144.)*
+- **Galerías con buscador instantáneo** en el modal **Apariencia y Ajustes** y opciones completas en el selector clásico de tablero y piezas.
+- **Modo `external_static` en Go (`-static-zip` / `-static-dir`)** para Android APK: empaqueta `assets/static/` una sola vez dentro del APK en lugar de triplicarlo en los 3 `.so`, manteniendo el APK muy por debajo de 20 MB.
 
-### v4 — Táctica, Ciegas, Blitz, Auditor y Estadísticas
-- **🧩 Importar Táctica desde PGN (`[FEN "..."]`)**, **🙈 Modo a Ciegas** (+ `👁 Espiar 1.5s` y SAN español/inglés), **⏱ Temporizador Blitz** configurable, **⚔️ Seguir vs Stockfish** (con selector de Elo), **🔍 Auditor de Repertorio** (`/es/audit`), **🎨 Editor visual de notas y flechas** (`[%cal]`, `[%csl]`, `{...}`), **📊 Estadísticas & Top 10 más falladas** (`/es/stats`), **🎨 Temas visuales + color libre**, `🎲 Repasar al azar` y `🎯 Repasar selección`.
-
-### v5.0.3 — Set de piezas Glass 3D
-- Nuevo set de piezas offline **Glass 3D** (`glass_3d`, PNG `300×300`) añadido al selector visual de estilos y a los ajustes de tablero (PC y Android APK).
+### v5.0.3 — Nuevo set de piezas Cristal 3D (Chess.com)
+- Añadido el set `glass_3d` (*Cristal 3D (Chess.com)*): 12 piezas PNG originales (`chess_pieces_glass.zip`), 100 % offline.
 
 ### v5.0.2 — Compatibilidad universal de PGN
 - Parser de dos etapas (698 capítulos en < 1 s, validación perezosa por capítulo).
 - Chessable/ChessBase/Informant, SAN en español, jugadas nulas `--`, capítulos solo de notas, BOM/Latin-1/CRLF y reparación de FEN corruptos.
 
-### v5 — Cierre del Proyecto
-1. **Depth Trainer y `🔑 Solo jugadas clave` (`K`)**: selector de profundidad máxima por estudio (`Completa | 6 | 8 | 10 | 12 | 16 jug.`) y modo que omite jugadas rutinarias deteniéndose solo en `!`, `!!`, `!?` (`$1`, `$3`, `$5`) o jugadas con comentarios/flechas.
-2. **Detector inteligente `Alt Move` / Transposiciones**: identifica por FEN normalizado si una jugada existe en otra variante o capítulo del estudio mostrando un aviso amarillo no punitivo (`#warning_box`) sin penalizar el SRS ni romper la racha.
-3. **Modo *Learn* por tramos (`L`) + Ritmo SRS + Pausar capítulos + Meta diaria**: entrenamiento acumulativo de 4 en 4 jugadas (demostración + prueba sin pistas), multiplicador de intervalos SRS (`×1.5`, `×1.0`, `×0.5`), `⏸ Pausar` capítulos y barra de meta diaria configurable.
-4. **Veredicto Stockfish local en el Auditor (`/es/audit`)**: clasifica desviaciones con `stockfish.wasm` offline (`🔴 Error grave > 1.0`, `🟠 Imprecisión`, `🟢 Alternativa jugable`).
-5. **Backup y Restauración completa `.zip` en 1 clic**: `GET /api/backup/export` y `POST /api/backup/restore` (combinar o reemplazar sin reiniciar).
-6. **Personalización total offline**: tableros *Chess.com* + *Cristal / Glass*, piezas *Alpha*, *Neo*, *Clásico Chess.com* y *Cristal / Glass*, mezclador individual de sonidos (4 eventos) y descarga directa **`⬇ Descargar PGN`**.
-7. **Tres mejoras UX**: **Modo Zen (`Z`)** centrado, selector **Blitz Trainer** con barra visual bajo el tablero y timeout no bloqueante, y mini-barra rápida (`📋 FEN`, girar `F`, pista `H`, reiniciar `R`, buscador `/`, ayuda `?`).
+### v1–v5 — Suite completa de entrenamiento
+- Sin límite de tamaño PGN ni capítulos (`listudy_data/progress/` + IndexedDB), buscador de capítulos, posición aleatoria, editor PGN de variante, `Repetir desde el error`, `▶ Reproducir línea`, **Árbol ECO `A00`–`E99`**, `✂️ Separar en capítulos`, `🔥 Repasar débiles` (SRS), **Táctica `[FEN]`**, **Modo a Ciegas**, **Blitz Trainer**, **Stockfish en vivo**, **Auditor `/es/audit`**, **Editor de notas y flechas**, **Estadísticas `/es/stats`**, **Depth Trainer & `🔑 Solo jugadas clave`**, **Alt Move / Transposiciones**, **Modo Learn**, **Backup `.zip`**, **Modo Zen (`Z`)** y utilidades rápidas (`FEN`, `F`, `H`, `R`, `/`, `?`).
 
 ---
 

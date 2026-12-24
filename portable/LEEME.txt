@@ -1,10 +1,10 @@
 ========================================================================
-  LISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE DE PARTIDAS (v5.0.3)
+  LISTUDY / MISTUDY PORTABLE (.EXE) — EDICION SIN LIMITE (v5.5)
 ========================================================================
 
 USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
 1. Coloca "listudy-portable.exe" en cualquier carpeta (o memoria USB).
-   (Si actualizas desde v1/v2/v3/v4, cierra la consola anterior y
+   (Si actualizas desde v1/v2/v3/v4/v5, cierra la consola anterior y
    reemplaza "listudy-portable.exe" conservando tu carpeta "listudy_data":
    todos tus estudios, árbol ECO y progreso SRS son 100% compatibles).
 2. Haz doble clic sobre "listudy-portable.exe".
@@ -13,10 +13,24 @@ USO EN WINDOWS (SIN INSTALACION Y 100% OFFLINE):
 4. Todos tus estudios, archivos PGN, estadísticas y progreso se guardan
    localmente en la carpeta "listudy_data".
 
+NOVEDADES EN LA VERSION v5.5:
+- 29 tableros nuevos + 40 sets de piezas nuevos importados de Assets.rar
+  (repositorio Mistudy), optimizados a WebP 100% offline (~1.69 MB total):
+  tableros Marble, Burled Wood, Newspaper, Metal, Tournament, Icy Sea,
+  Neon, Sky & Sea, Glass, Walnut, Esports WC 2026, Naroditsky Memorial;
+  piezas 3D Staunton, 3D Plastic, 3D ChessKid, Real 3D, Gothic, Wood,
+  Neo Wood, Marble, Metal, Space, Ocean, Tigers, Vintage y muchas mas.
+  (Se omitio overlay.png por ser capa semitransparente alfa 128-144.)
+- Galerias con buscador instantaneo en Ajustes de Apariencia y opciones
+  completas en el selector clasico de tablero y piezas.
+- En Android (APK v5.5.0, versionCode 12), los recursos estaticos se
+  empaquetan una sola vez en assets/static/ (-tags external_static),
+  manteniendo el APK muy por debajo de 20 MB.
+
 NOVEDADES EN LA VERSION v5.0.3:
-- Nuevo set de piezas offline "Glass 3D" (PNG 300x300 de Chess.com),
-  disponible en el selector visual de estilos de piezas y en los
-  ajustes del tablero.
+- Nuevo set de piezas "Cristal 3D (Chess.com)" (glass_3d): 12 piezas
+  PNG originales (100% offline, sin perder ningun set anterior).
+  Seleccionalo en Ajustes -> Estilo de piezas.
 
 NOVEDADES EN LA VERSION v5.0.2 (COMPATIBILIDAD UNIVERSAL DE PGN):
 - Lector de PGN de dos etapas: importa en menos de 1 segundo cursos de

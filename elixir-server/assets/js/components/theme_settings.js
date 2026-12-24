@@ -323,6 +323,21 @@ function initThemeSettings() {
         });
     });
 
+    function bindGalleryFilter(inputId, gridId, cardSelector) {
+        const inp = document.getElementById(inputId);
+        const grid = document.getElementById(gridId);
+        if (!inp || !grid) return;
+        inp.addEventListener("input", () => {
+            const q = inp.value.trim().toLowerCase();
+            grid.querySelectorAll(cardSelector).forEach(card => {
+                const hay = (card.getAttribute("data-filter-text") || card.textContent || "").toLowerCase();
+                card.style.display = (!q || hay.includes(q)) ? "" : "none";
+            });
+        });
+    }
+    bindGalleryFilter("v55_boards_filter", "v55_board_theme_grid", ".board_preset_card");
+    bindGalleryFilter("v55_pieces_filter", "v55_piece_style_grid", ".piece_preset_card");
+
     // Individual Sound Mixer bindings
     for (const ev of SOUND_EVENTS) {
         const chk = document.getElementById(`snd_enable_${ev}`);
